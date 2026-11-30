@@ -7,7 +7,7 @@ function roughBorder(el, opts = {}) {
     jitter = 2 * u,
     width = 2.5 * u,
     line = false,
-    gap = 4 * u,
+    gap = -1 * u,
     inset = width / 2 + jitter
   } = opts;
 
