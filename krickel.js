@@ -71,6 +71,9 @@ function krickel(el, stil, optionen = {}) {
       d = Object.values(zeilen)
         .map(o => "M" + linie(o.x1 - b.left, o.y - b.top + gap, o.x2 - b.left, o.y - b.top + gap).join("L"))
         .join("");
+    } else if (s.unten) {
+      // Nur die Unterkante: eine wackelige Linie am unteren Rand des Elements
+      d = "M" + linie(p, h - p, w - p, h - p).join("L");
     } else {
       // Rahmen: vier Ecken, vier wackelige Linien dazwischen
       const ecken = [[p, p], [w - p, p], [w - p, h - p], [p, h - p]];
@@ -96,4 +99,4 @@ document.querySelectorAll("button.klein").forEach(el => krickel(el, "klein"));
 document.querySelectorAll("h1").forEach(el => krickel(el, "gross", { linie: true }));
 document.querySelectorAll("h2").forEach(el => krickel(el, "klein", { linie: true }));
 document.querySelectorAll(".geschlecht").forEach(el => krickel(el, "gross"));
-document.querySelectorAll(".feld").forEach(el => krickel(el, "klein"));
+document.querySelectorAll(".feld").forEach(el => krickel(el, "klein", { unten: true }));

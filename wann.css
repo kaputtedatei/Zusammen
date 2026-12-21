@@ -53,42 +53,93 @@
 }
  
  
-/* DIE ZEIT-AUSWAHL */
-.zeiten {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 2vh 2.5vw;
-  padding: 6vh 4vw 0;
-  font-size: 4.8vw;
-}
- 
-.zeit {
-  position: relative;        /* damit der Krickel-Rand am Wort sitzt */
-  padding: 0.3em 0.6em 0.4em;
-  line-height: 1;
-  color: var(--wann);        /* Schrift und Rand in Pink */
+/* DIE WALZE */
+.walze {
+  --zeile: 13vw;                     /* Höhe einer Zeile, hier stellst du die Größe ein */
+  position: relative;
+  width: 70%;
+  height: calc(5 * var(--zeile));    /* fünf Zeilen sind sichtbar */
+  margin: 5vh auto 0;
+  overflow: hidden;
+  touch-action: none;                /* Wischen bewegt die Walze statt die Seite */
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;        /* Ziehen verschiebt das Wort statt die Seite */
-  /* --dx und --dy setzt wann.js beim Ziehen. Beim Loslassen federn sie auf 0 zurück. */
-  transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--s, 1));
-  transition: transform 0.4s cubic-bezier(.34, 1.56, .64, 1), opacity 0.3s;
+  /* oben und unten blendet die Walze aus */
+  -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+  mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
 }
- 
-/* Beim Halten: etwas größer, ohne Verzögerung */
-.zeit.gehalten {
-  --s: 1.12;
-  transition: none;
-  z-index: 5;
+
+.walze:active {
+  cursor: grabbing;
 }
- 
-/* Schon gewählt: verblasst */
-.zeit.gewaehlt {
-  opacity: 0.25;
+
+/* Das Fenster in der Mitte (die dritte von fünf Zeilen) */
+.walze-fenster {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: calc(2 * var(--zeile));
+  height: var(--zeile);
+  color: var(--wann);                /* Farbe des Krickel-Rands */
+  pointer-events: none;
 }
- 
+
+.walze-fenster .krickel path {
+  fill: transparent;
+  transition: fill 0.25s;
+}
+
+/* Eingerastet: das Fenster füllt sich pink */
+.walze.rastet .walze-fenster .krickel path {
+  fill: var(--wann);
+}
+
+/* Die Spalte mit den Zeilen. wann.js verschiebt sie. */
+.walze-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1;                        /* über dem Fenster */
+}
+
+.zeit {
+  position: relative;                /* damit der Krickel-Rahmen an der Zeile sitzt */
+  height: var(--zeile);
+  display: grid;
+  place-items: center;
+  font-size: 5.5vw;
+  line-height: 1;
+  color: var(--wann);                /* Ersatz für Browser ohne color-mix */
+  /* Die Schrift wird mit Abstand zur Mitte blasser. --o setzt wann.js. */
+  color: color-mix(in srgb, var(--wann) calc(var(--o, 0.3) * 100%), transparent);
+  /* --s (Größe) setzt wann.js je nach Abstand zur Mitte */
+  transform: scale(var(--s, 0.6));
+  transition: color 0.25s;
+}
+
+/* Der Rahmen jeder Zeile: liegt hinter der Schrift, ist pink, innen leer */
+.zeit .krickel {
+  z-index: -1;
+  opacity: var(--r, 0);              /* --r setzt wann.js: nur die Nachbarn der Mitte haben einen Rahmen */
+}
+
+.zeit .krickel path {
+  fill: transparent;
+  stroke: var(--wann);
+  transition: fill 0.25s;
+}
+
+/* Eingerastet: die gewählte Zeile füllt sich pink */
+.walze.rastet .zeit.gewaehlt .krickel path {
+  fill: var(--wann);
+}
+
+/* Eingerastet: dunkle Schrift auf dem pinken Fenster */
+.walze.rastet .zeit.gewaehlt {
+  color: #2B2B2B;
+}
 
 
 /* Haken erscheint, sobald im Screen #wann ein Zeit-Wort die Klasse "gewaehlt" hat */

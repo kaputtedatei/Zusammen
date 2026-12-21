@@ -90,8 +90,9 @@
   --rand: #ccc;
 }
  
-
-
+.magnet[data-rubrik="anders"] .krickel path {
+  stroke: #2B2B2B;
+}
 
 .magnet[data-rubrik="anders"]   { background-color: var(--anders); color: #fff; }
  
@@ -113,13 +114,6 @@
 .magnet.drin {
   --rot: 0deg;
   transform: scale(1.1);
-}
-
-.magnet.gehalten .krickel path,
-.magnet.drin .krickel path,
-.magnet.bewegt .krickel path {
-  fill: var(--farbe);
-  stroke: var(--farbe);
 }
 
 /* Haken-Button: erscheint, sobald ein Zettel in der Lücke liegt */

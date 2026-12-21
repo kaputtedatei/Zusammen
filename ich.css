@@ -1,13 +1,13 @@
 :root {
-  --auswahl: #669AFF;        /* Farbe für "gewählt" und "gerade im Feld" */
+  --auswahl: #ccc;        /* Farbe für "gewählt" und "gerade im Feld" */
 }
 
 #ich .inhalt {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4vh;
-  padding-top: 3vh;
+  gap: 8vh;
+  padding-top: 10vh;
 }
 
 .gruppe {
@@ -79,39 +79,56 @@
 }
 
 
-/* DIE FELDER FÜR NAME UND ALTER */
+/* NAME UND ALTER: sehen aus wie Text, sind aber tippbar */
 .feld {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1vh;
-  width: 64%;
-  box-sizing: border-box;
-  padding: 2vh 3vw 2.5vh;
+  position: relative;        /* damit die Unterstreichung am Text sitzt */
+  display: inline-grid;      /* Spiegeltext und Eingabe liegen übereinander */
+  padding-bottom: 0.2em;     /* Abstand zwischen Text und Linie */
+  font-size: 5.5vw;          /* wie "mein Geschlecht" */
+  max-width: 90%;
 }
 
-.feld span {
-  font-size: 4.2vw;
-  opacity: 0.6;
+/* Unsichtbarer Spiegel des Textes: er bestimmt die Breite der Zeile */
+.feld::after {
+  content: attr(data-wert) " ";
+  grid-area: 1 / 1;
+  visibility: hidden;
+  white-space: pre;
 }
 
 .feld input {
-  width: 100%;
-  box-sizing: border-box;
+  grid-area: 1 / 1;
+  width: 0;                  /* das Feld trägt nichts zur Breite bei ... */
+  min-width: 100%;           /* ... füllt dann aber die Breite des Spiegeltextes aus */
+  margin: 0;
+  padding: 0;
   border: none;
   background: none;
   outline: none;
-  text-align: center;
-  font-family: inherit;
-  font-size: 7vw;
+  font: inherit;
   color: #2B2B2B;
-  appearance: textfield;     /* blendet die kleinen Pfeile beim Zahlenfeld aus */
+  text-align: center;
+  border-radius: 0;
 }
 
-/* Solange man in ein Feld schreibt, färbt sich sein Rand */
-.feld:focus-within .krickel path {
-  stroke: var(--auswahl);
+.feld input::placeholder {
+  color: #2B2B2B;
+  opacity: 1;
+}
+
+/* Kein blaues Aufleuchten beim Antippen, kein blaues Markieren beim Klicken */
+.geschlecht,
+.geschlecht input {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Haken erscheint, sobald Geschlecht gewählt und Name und Alter ausgefüllt sind */
+#ich:has(input[name="geschlecht"]:checked):has(input[name="name"]:not(:placeholder-shown)):has(input[name="alter"]:not(:placeholder-shown)) .haken {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
 }
 
 

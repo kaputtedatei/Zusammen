@@ -26,7 +26,6 @@ body {
   margin: 0;
   font-family: 'elza', sans-serif;
   text-align: center;
-  font-weight: 500;
   line-height: normal;
   display: grid;
   grid-template-rows: 20% 60% 20%;

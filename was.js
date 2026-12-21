@@ -59,9 +59,8 @@ function zufallsplatz(m, andere) {
  
 // Setzt einen Magneten mit Mittelpunkt (cx, cy) und neuer Schräglage
 function setze(m, cx, cy) {
-  m.classList.add("gleitet", "bewegt");   // gleitet an den neuen Platz, solange "bewegt" gilt
-  clearTimeout(m.bewegtTimer);            // läuft schon ein Timer, wird er neu gestartet
-  m.bewegtTimer = setTimeout(() => m.classList.remove("bewegt"), 600);  m.style.left = cx - m.offsetWidth / 2 + "px";
+  m.classList.add("gleitet");
+  m.style.left = cx - m.offsetWidth / 2 + "px";
   m.style.top = cy - m.offsetHeight / 2 + "px";
   m.style.setProperty("--rot", zufallsWert(-12, 12) + "deg");
 }
