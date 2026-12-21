@@ -11,6 +11,8 @@ function zeige(name) {
   });
   // Merkt sich den aktuellen Screen am <body>, damit CSS darauf reagieren kann
   document.body.dataset.screen = name;
+  // Meldet allen Dateien: "Dieser Screen ist jetzt sichtbar." (wann.js hört darauf)
+  document.dispatchEvent(new CustomEvent("screen", { detail: name }));
 }
 
 // Ein einziger Klick-Hörer für die ganze Seite.

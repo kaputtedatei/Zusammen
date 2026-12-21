@@ -90,7 +90,15 @@
 }
  
 
-/* Auf dem Screen "Was?" sind die Formen im Hintergrund ausgeblendet */
+
+/* Haken erscheint, sobald im Screen #wann ein Zeit-Wort die Klasse "gewaehlt" hat */
+#wann:has(.zeit.gewaehlt) .haken {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+
 body[data-screen="wann"] .form {
   opacity: 0;
 }

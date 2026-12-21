@@ -1,20 +1,14 @@
-// krickel.js – zeichnet handgezeichnete Rahmen oder Unterstreichungen
-// Ersetzt: krickel.js, krackel.js, krickel_klein.js (und vorerst krickel_pins.js)
-
-
 // 1. EINSTELLUNGEN
-// Jede Zeile ist ein "Stil". Zahlen sind relativ zur Bildschirmbreite (siehe u unten).
-//   step    = Abstand zwischen den Punkten (kleiner = glatter)
-//   jitter  = wie stark jeder Punkt wackelt (größer = wilder)
-//   width   = Strichdicke
-//   gap     = Abstand der Unterstreichung zum Text (nur bei linie: true)
-//   gefuellt = Button-Hintergrund wird in den wackeligen Rahmen übernommen
 const STILE = {
   gross: { step: 1,   jitter: 2, width: 2.5, gap: -1 },
   klein: { step: 0.5, jitter: 1, width: 1.5, gap: 4 },
   menu:  { step: 0.1, jitter: 4, width: 0.5, gap: 4, gefuellt: true },
   zettel: { step: 0.5, jitter: 1, width: 1.5, gap: 4, gefuellt: true }
 };
+
+
+
+
 
 
 // 2. DIE FUNKTION
@@ -90,6 +84,10 @@ function krickel(el, stil, optionen = {}) {
 }
 
 
+
+
+
+
 // 3. ANWENDEN
 // Welche Elemente bekommen welchen Stil?
 document.querySelectorAll("button.menu").forEach(el => krickel(el, "menu"));
@@ -97,3 +95,5 @@ document.querySelectorAll("button:not(.menu, .klein)").forEach(el => krickel(el,
 document.querySelectorAll("button.klein").forEach(el => krickel(el, "klein"));
 document.querySelectorAll("h1").forEach(el => krickel(el, "gross", { linie: true }));
 document.querySelectorAll("h2").forEach(el => krickel(el, "klein", { linie: true }));
+document.querySelectorAll(".geschlecht").forEach(el => krickel(el, "gross"));
+document.querySelectorAll(".feld").forEach(el => krickel(el, "klein"));

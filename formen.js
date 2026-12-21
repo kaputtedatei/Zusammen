@@ -14,6 +14,17 @@ const DAUER_ANIM  = 1200;  // ms, die das Gleiten dauert
 
 // Zufälliger Startpunkt, damit nicht immer dieselbe Form an derselben Kante landet
 const start = Math.floor(Math.random() * 5);
+// Die blaue Form (multieck) soll nie oben liegen, sonst verschwindet sie hinter der blauen Überschrift.
+// kanten[i] ist die Kante der i-ten Form aus der Liste "formen".
+const kanten = formen.map((_, i) => (start + i) % 5);
+const blau = formen.indexOf("multieck");
+if (![2, 4].includes(kanten[blau])) {
+  // Liegt sie oben oder seitlich oben, tauscht sie die Kante mit einer Form, die unten liegt (2 oder 4)
+  const untere = kanten.map((k, j) => [2, 4].includes(k) ? j : -1).filter(j => j >= 0);
+  const tausch = untere[Math.floor(Math.random() * untere.length)];
+  [kanten[blau], kanten[tausch]] = [kanten[tausch], kanten[blau]];
+}
+
 
 const W = window.innerWidth, H = window.innerHeight;
 
@@ -32,7 +43,7 @@ const geladen = formen.map((name, i) => new Promise(resolve => {
     const w = rand(400, 250);
     const h = w * ratio;
     const cut = rand(0.8, 0.3);
-    const edge = (start + i) % 5;   // 0 und 4 oben, 1 rechts, 2 unten, 3 links
+    const edge = kanten[i];   // 0 oben, 1 rechts oben, 2 unten, 3 links oben, 4 rechts unten
 
     const half = H / 2;
     let x, y;

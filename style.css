@@ -13,16 +13,28 @@ Aufbau
 
 
 /* Main */
+:root {
+  --musik:    #FFB2E8;
+  --kunst:    #669AFF;
+  --sport:    #CFFFE6;
+  --chillen:  #FAFFB2;
+  --arbeiten: #FF9676;
+  --anders:   #2B2B2B;
+}
 
 body {
   margin: 0;
-  font-family: 'Elza', sans-serif;
+  font-family: 'elza', sans-serif;
   text-align: center;
   font-weight: 500;
   line-height: normal;
   display: grid;
   grid-template-rows: 20% 60% 20%;
   height: 100vh;
+}
+
+button {
+  font-family: 'elza', sans-serif;
 }
 
 #col1 {
@@ -95,7 +107,6 @@ h1, h2, h3, h4, h5, h6, button {
 /* Buttons */
 
 button {
-  font-family: 'Elza', sans-serif;
   font-size: 10vw;
   font-weight: 500;
   line-height: normal;
@@ -107,7 +118,6 @@ button {
 }
 
 button.klein {
-  font-family: 'Elza', sans-serif;
   font-size: 5.5vw;
   padding: 0.2em 0.4em 0.24em 0.4em;
   color: #669AFF;
@@ -115,7 +125,6 @@ button.klein {
 }
 
 button.menu {
-  font-family: 'Elza', sans-serif;
   font-size: 5.5vw;
   color: #fff;
   font-weight: 400;

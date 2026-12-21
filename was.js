@@ -1,5 +1,4 @@
 // was.js – Screen "Was?": Aktivitäten als Magnete in die Lücke ziehen
-// Braucht: krickel.js muss in index.html VOR dieser Datei stehen.
  
 const feld = document.querySelector("#was .inhalt");
 const zufallsWert = (min, max) => min + Math.random() * (max - min);
@@ -13,7 +12,11 @@ const mischen = arr => {
  
 let imSatz = null;   // der Magnet, der gerade in der Lücke liegt (oder null)
 let ebene = 10;      // zählt hoch, damit der zuletzt berührte Magnet oben liegt
- 
+
+
+
+
+
  
 // 1. BAUSTEINE AUS DER HTML-DATEI HOLEN
 // Satz, Lücke und Magnete stehen in index.html. Hier werden sie nur gefunden und lebendig gemacht.
@@ -30,8 +33,12 @@ magnete.forEach(m => {
   krickel(m, "zettel");
   macheZiehbar(m);
 });
- 
- 
+
+
+
+
+
+
 // 2. VERSTREUEN
 // Sucht für einen Magneten einen Platz mit möglichst viel Abstand zu den anderen
 function zufallsplatz(m, andere) {
@@ -52,8 +59,9 @@ function zufallsplatz(m, andere) {
  
 // Setzt einen Magneten mit Mittelpunkt (cx, cy) und neuer Schräglage
 function setze(m, cx, cy) {
-  m.classList.add("gleitet");   // gleitet sanft an den neuen Platz
-  m.style.left = cx - m.offsetWidth / 2 + "px";
+  m.classList.add("gleitet", "bewegt");   // gleitet an den neuen Platz, solange "bewegt" gilt
+  clearTimeout(m.bewegtTimer);            // läuft schon ein Timer, wird er neu gestartet
+  m.bewegtTimer = setTimeout(() => m.classList.remove("bewegt"), 600);  m.style.left = cx - m.offsetWidth / 2 + "px";
   m.style.top = cy - m.offsetHeight / 2 + "px";
   m.style.setProperty("--rot", zufallsWert(-12, 12) + "deg");
 }
@@ -74,8 +82,12 @@ let platziert = false;
 new ResizeObserver(() => {
   if (!platziert && feld.clientWidth > 0) { platziert = true; verstreue(); }
 }).observe(feld);
- 
- 
+
+
+
+
+
+
 // 3. LÜCKE
 function nahBeiLuecke(m) {
   const a = m.getBoundingClientRect(), l = luecke.getBoundingClientRect();
@@ -114,8 +126,12 @@ function loeseAusLuecke(m) {
 function gewaehlteAktivitaet() {
   return imSatz ? { text: imSatz.textContent, rubrik: imSatz.dataset.rubrik } : null;
 }
- 
- 
+
+
+
+
+
+
 // 4. ZIEHEN
 function macheZiehbar(m) {
   let versatzX = 0, versatzY = 0, startX = 0, startY = 0, bewegt = false, warDrin = false;
@@ -156,8 +172,12 @@ function macheZiehbar(m) {
  
   m.addEventListener("pointercancel", () => m.classList.remove("gehalten"));
 }
- 
- 
+
+
+
+
+
+
 // 5. SCHÜTTELN (aus pins.js übernommen)
 let prev = null, treffer = [], letztes = 0, aktiv = false;
  
