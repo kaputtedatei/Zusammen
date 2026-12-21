@@ -10,7 +10,7 @@
   --arbeiten: #FF9676;
   --anders:   #2B2B2B;
   --zettel:   #fff;
-  --rand: #ccc;
+  --rand:     #ccc;
 }
  
  
@@ -105,12 +105,7 @@
   --rot: 0deg;
   transform: scale(1.1);
 }
- 
 
-/* Auf dem Screen "Was?" sind die Formen im Hintergrund ausgeblendet */
-body[data-screen="was"] .form {
-  opacity: 0;
-}
 
 /* Haken-Button: erscheint, sobald ein Zettel in der Lücke liegt */
 .haken {
@@ -127,4 +122,10 @@ body[data-screen="was"] .form {
   visibility: visible;
   opacity: 1;
   transform: none;
+}
+
+
+/* Auf dem Screen "Was?" sind die Formen im Hintergrund ausgeblendet */
+body[data-screen="was"] .form {
+  opacity: 0;
 }
