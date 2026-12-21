@@ -17,7 +17,8 @@
 /* Das Feld, in dem alles liegt */
 #was .inhalt {
   position: relative;
-  touch-action: none;       /* Ziehen verschiebt den Zettel statt die Seite */
+  touch-action: none;    /* Ziehen verschiebt den Zettel statt die Seite */
+  margin-bottom: 2vh;
 }
  
  
