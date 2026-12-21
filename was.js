@@ -169,7 +169,7 @@ function beiBewegung(e) {
   if (prev) {
     const delta = Math.hypot(jetzt[0] - prev[0], jetzt[1] - prev[1], jetzt[2] - prev[2]);
     const t = Date.now();
-    if (delta > 12) treffer.push(t);
+    if (delta > 6) treffer.push(t); // bestimmt wie stark geschüttelt werden muss
     treffer = treffer.filter(t0 => t - t0 < 1000);
     if (treffer.length >= 4 && t - letztes > 1000) {
       letztes = t;
