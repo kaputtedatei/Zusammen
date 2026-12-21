@@ -91,6 +91,6 @@
  
 
 /* Auf dem Screen "Was?" sind die Formen im Hintergrund ausgeblendet */
-body[data-screen="was"] .form {
+body[data-screen="wann"] .form {
   opacity: 0;
 }
