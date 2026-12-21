@@ -123,13 +123,6 @@ button.menu {
   background-color: #2B2B2B !important;
 }
 
-button.chat {
-}
-
-button.zurueck {
-}
-
-
 
 
 
@@ -188,12 +181,12 @@ button.zurueck {
   place-items: end center;       /* Text unten, horizontal mittig */
   padding-bottom: 4vh;           /* Abstand zum unteren Rand */
   box-sizing: border-box;
-  background: #fff;              /* deine Hintergrundfarbe */
+  background: #2b2b2b;              /* deine Hintergrundfarbe */
   transition: opacity 0.6s ease;
 }
 
 #intro h1 {
-  color: #2b2b2b;
+  color: #fff;
 }
 
 #intro.weg {

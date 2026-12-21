@@ -29,9 +29,9 @@ const geladen = formen.map((name, i) => new Promise(resolve => {
     const ratio = img.naturalWidth ? img.naturalHeight / img.naturalWidth : 1;
 
     // Zielposition (deine bisherige Logik)
-    const w = rand(200, 250);
+    const w = rand(400, 250);
     const h = w * ratio;
-    const cut = rand(0.8, 0.5);
+    const cut = rand(0.8, 0.3);
     const edge = (start + i) % 5;   // 0 und 4 oben, 1 rechts, 2 unten, 3 links
 
     const half = H / 2;

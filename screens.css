@@ -1,0 +1,36 @@
+/* screens.css – kommt NACH style.css und überschreibt nur, was für die Screens nötig ist */
+
+/* Der Body ist kein Grid mehr, das Grid sitzt jetzt in jedem Screen */
+body {
+  display: block;
+  height: 100dvh;          /* dvh = sichtbare Höhe am Handy, ohne Browserleiste */
+}
+
+/* Jeder Screen füllt das Fenster, ist aber erst sichtbar, wenn er "aktiv" ist */
+.screen {
+  display: none;
+  height: 100dvh;
+  grid-template-rows: 20% 60% 20%;
+}
+
+.screen.aktiv {
+  display: grid;
+}
+
+/* Platzhalter-Screens: Überschrift oben, Inhalt mittig, Buttons unten */
+.screen:not(#start) {
+  grid-template-rows: auto 1fr auto;
+  padding: 0 3vh 3vh;
+  box-sizing: border-box;
+}
+
+.leiste {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Das schwarze Brett bekommt den dunklen Hintergrund (vorher: Klasse .schwarzesbrett) */
+body[data-screen="brett"] {
+  background-color: #2B2B2B;
+  color: #fff;
+}

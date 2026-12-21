@@ -1,60 +1,160 @@
 <!DOCTYPE html>
 <html lang="de">
-
+ 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Start</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="navigation.js" defer></script>
-    <script src="formen.js" defer></script>
-    <script src="krickel.js" defer></script>
-    <script src="krackel.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zusammen</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="screens.css">
+  <link rel="stylesheet" href="was.css">
+  <link rel="stylesheet" href="wann.css">
+  <script src="app.js" defer></script>
+  <script src="formen.js" defer></script>
+  <script src="krickel.js" defer></script>
+  <script src="daten.js" defer></script>
+  <script src="was.js" defer></script>
+  <script src="wann.js" defer></script>
 </head>
-
-
-
-
-<!-- Inhalt -->
+ 
 
 
 <body class="intro">
-
+ 
+  <!-- Krickel-Filter für Text (unverändert) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="krickel-text">
-    <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="2" seed="1" result="noise"/>
-    <feDisplacementMap in="SourceGraphic" in2="noise" scale="13"
-                       xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
+    <filter id="krickel-text">
+      <feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="1" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"
+                         xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
   </svg>
-
-
-
-
-
-
+ 
+  <!-- Intro -->
   <div id="intro">
     <h1 class="line">Zusammen</h1>
   </div>
-  
+ 
+ 
+
+
+
+
+
+  <!-- 1: Start -->
+  <section class="screen" id="start">
     <div class="column" id="col1">
-        <h1 class="line">Zusammen <br> was machen</h1>
+      <h1 class="line">Zusammen <br> was machen</h1>
     </div>
-
-
+ 
     <div class="column" id="col2">
-            <button class="vorschlagen"> <span class="krickel-text">+</span> vorschlagen </button>
-            <button class="joinen"> joinen </button> <!--❀→➜➔★☆✴☻♈︎⚭⚮○🝮🜹✾⌇✲ -->
-            <button class="events"> <span class="krickel-text">:::</span> Events </button>
+      <button class="vorschlagen" data-ziel="was"><span class="krickel-text">+</span> vorschlagen</button>
+      <button class="joinen">joinen</button>
+      <!-- <button class="events"><span class="krickel-text">:::</span> Events</button> -->
     </div>
-
-
+ 
     <div class="column" id="col3">
-            <button class="menu"> Chat </button>
-            <button class="menu"> AC </button>
+      <button class="menu">Chat</button>
+      <button class="menu">AC</button>
+    </div>
+  </section>
+
+
+
+
+
+
+
+  <!-- 2: Was? -->
+  <section class="screen" id="was">
+    <div class="column" id="col1">
+      <h1 class="line">Was hast du vor?</h1>
+    </div>
+ 
+    <div class="inhalt">
+ 
+      <!-- Der Satz oben: "zusammen" und die Lücke, in die ein Zettel kommt -->
+      <div class="satz">
+        <p class="zusammen"></p>
+        <div class="luecke"></div>
+      </div>
+ 
+
+
+      <div class="magnet" data-rubrik="musik">Karaoke</div>
+      <div class="magnet" data-rubrik="musik">musizieren</div>
+      <div class="magnet" data-rubrik="musik">feiern</div>
+      <div class="magnet" data-rubrik="musik">tanzen</div>
+ 
+      <div class="magnet" data-rubrik="kunst">malen</div>
+      <div class="magnet" data-rubrik="kunst">zeichnen</div>
+ 
+      <div class="magnet" data-rubrik="sport">Gym</div>
+      <div class="magnet" data-rubrik="sport">Sport machen</div>
+      <div class="magnet" data-rubrik="sport">wandern</div>
+      <div class="magnet" data-rubrik="sport">skaten</div>
+      <div class="magnet" data-rubrik="sport">Yoga</div>
+      <div class="magnet" data-rubrik="sport">schwimmen</div>
+ 
+      <div class="magnet" data-rubrik="chillen">spazieren</div>
+      <div class="magnet" data-rubrik="chillen">im Park chillen</div>
+      <div class="magnet" data-rubrik="chillen">essen gehen</div>
+      <div class="magnet" data-rubrik="chillen">Mensa</div>
+      <div class="magnet" data-rubrik="chillen">Spieleabend</div>
+      <div class="magnet" data-rubrik="chillen">was lesen</div>
+      <div class="magnet" data-rubrik="chillen">einkaufen</div>
+ 
+      <div class="magnet" data-rubrik="arbeiten">Coworking</div>
+      <div class="magnet" data-rubrik="arbeiten">lernen</div>
+      <div class="magnet" data-rubrik="arbeiten">diskutieren</div>
+
+      <div class="magnet" data-rubrik="anders">was anderes</div>
+ 
+    </div>
+ 
+    <div class="leiste">
+      <button class="klein" data-ziel="start">←</button>
+      <button class="klein haken" data-ziel="wann" aria-label="weiter zu Wann?">→</button>
     </div>
 
+  </section>
 
 
+
+
+
+
+
+  <!-- 3: Wann? -->
+  <section class="screen" id="wann">
+    <div class="column" id="col1">
+      <h1 class="line">Wann?</h1>
+    </div>
+  <div class="inhalt">
+      <div class="satz-oben">
+        <span class="zusammen">zusammen</span>
+        <span class="slot" id="slot-was"></span>
+        <span class="slot" id="slot-wann"></span>
+      </div>
+ 
+      <!-- Die Zeit-Auswahl. Texte ändern, Zeilen kopieren oder löschen, wie du willst -->
+      <div class="zeiten">
+        <div class="zeit">heute</div>
+        <div class="zeit">morgen</div>
+        <div class="zeit">am Wochenende</div>
+        <div class="zeit">diese Woche</div>
+        <div class="zeit">nächste Woche</div>
+        <div class="zeit">ist egal</div>
+        <div class="zeit">weiß noch nicht</div>
+      </div>
+ 
+    </div>
+ 
+    <div class="leiste">
+      <button class="klein" data-ziel="was">←</button>
+    </div>
+</section>
+ 
 </body>
 </html>
+ 

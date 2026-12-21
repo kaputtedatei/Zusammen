@@ -1,0 +1,91 @@
+/* wann.css – Aussehen des Screens "Wann?" */
+ 
+:root {
+  --wann: #FF73D5;          /* Farbe der Zeit-Auswahl */
+}
+ 
+ 
+/* DER SATZ OBEN: "zusammen" + Zettel der Aktivität + gewählte Zeit */
+.satz-oben {
+  display: flex;
+  flex-wrap: wrap;           /* wird es zu lang, rutscht der nächste Zettel in die nächste Zeile */
+  justify-content: center;
+  align-items: center;
+  gap: 1.5vw 2vw;
+  padding-top: 2vh;
+  font-size: 5.5vw;
+}
+ 
+.satz-oben .zusammen {
+  margin: 0;
+}
+ 
+/* Die Slots lösen sich auf, ihre Zettel sind direkt Teil des Satzes */
+.slot {
+  display: contents;
+}
+ 
+/* Ein Zettel im Satz */
+.zettel-oben {
+  position: relative;
+  padding: 0.35em 0.7em 0.45em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #2B2B2B;
+  animation: poppen 0.45s cubic-bezier(.34, 1.56, .64, 1);   /* springt beim Erscheinen auf */
+}
+ 
+@keyframes poppen {
+  from { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+}
+ 
+/* Farbe des Aktivitäts-Zettels = Rubrikfarbe (die Variablen stehen oben in was.css) */
+.zettel-oben[data-rubrik="musik"]    { background-color: var(--musik); }
+.zettel-oben[data-rubrik="kunst"]    { background-color: var(--kunst); }
+.zettel-oben[data-rubrik="sport"]    { background-color: var(--sport); }
+.zettel-oben[data-rubrik="chillen"]  { background-color: var(--chillen); }
+.zettel-oben[data-rubrik="arbeiten"] { background-color: var(--arbeiten); }
+.zettel-oben[data-rubrik="anders"]   { background-color: var(--anders); color: #fff; }
+ 
+/* Zettel der gewählten Zeit */
+.zeit-oben {
+  background-color: var(--wann);
+}
+ 
+ 
+/* DIE ZEIT-AUSWAHL */
+.zeiten {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2vh 2.5vw;
+  padding: 6vh 4vw 0;
+  font-size: 4.8vw;
+}
+ 
+.zeit {
+  position: relative;        /* damit der Krickel-Rand am Wort sitzt */
+  padding: 0.3em 0.6em 0.4em;
+  line-height: 1;
+  color: var(--wann);        /* Schrift und Rand in Pink */
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;        /* Ziehen verschiebt das Wort statt die Seite */
+  /* --dx und --dy setzt wann.js beim Ziehen. Beim Loslassen federn sie auf 0 zurück. */
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--s, 1));
+  transition: transform 0.4s cubic-bezier(.34, 1.56, .64, 1), opacity 0.3s;
+}
+ 
+/* Beim Halten: etwas größer, ohne Verzögerung */
+.zeit.gehalten {
+  --s: 1.12;
+  transition: none;
+  z-index: 5;
+}
+ 
+/* Schon gewählt: verblasst */
+.zeit.gewaehlt {
+  opacity: 0.25;
+}
+ 

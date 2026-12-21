@@ -1,0 +1,130 @@
+/* was.css – Aussehen des Screens "Was?" */
+ 
+ 
+/* RUBRIKFARBEN – hier änderst du eine Farbe, und sie gilt überall */
+:root {
+  --musik:    #FFB2E8;
+  --kunst:    #669AFF;
+  --sport:    #CFFFE6;
+  --chillen:  #FAFFB2;
+  --arbeiten: #FF9676;
+  --anders:   #2B2B2B;
+  --zettel:   #fff;
+  --rand: #ccc;
+}
+ 
+ 
+/* Das Feld, in dem alles liegt */
+#was .inhalt {
+  position: relative;
+  touch-action: none;       /* Ziehen verschiebt den Zettel statt die Seite */
+}
+ 
+ 
+/* DER SATZ OBEN: "zusammen" und darunter die Lücke */
+.satz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2vh;
+  padding-top: 2vh;
+}
+ 
+.satz .zusammen {
+  position: relative;       /* damit die Unterstreichung am Wort sitzt */
+  margin: 0;
+  font-size: 8vw;
+}
+ 
+.luecke {
+  position: relative;
+  width: 64%;
+  min-height: 15vw;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  color: #ccc;
+}
+
+.luecke .krickel path {
+  stroke-dasharray: 6 12;   /* Strich, Lücke */
+}
+ 
+.luecke::before {
+  content: "Her damit!";
+  font-size: 5.5vw;
+}
+ 
+.luecke.voll::before {
+  content: "";
+}
+ 
+ 
+/* DIE ZETTEL */
+.magnet {
+  position: absolute;
+  padding: 0.35em 0.7em 0.45em;
+  font-size: 4.8vw;
+  line-height: 1;
+  white-space: nowrap;
+  color: #2B2B2B;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.2s;
+  background-color: var(--zettel); 
+}
+ 
+/* Rubrikfarben – hier gerade aus, kommen später im Brett zurück
+.magnet[data-rubrik="musik"]    { background-color: var(--musik); }
+.magnet[data-rubrik="kunst"]    { background-color: var(--kunst); }
+.magnet[data-rubrik="sport"]    { background-color: var(--sport); }
+.magnet[data-rubrik="chillen"]  { background-color: var(--chillen); }
+.magnet[data-rubrik="arbeiten"] { background-color: var(--arbeiten); }
+*/
+.magnet[data-rubrik="anders"]   { background-color: var(--anders); color: #fff; }
+ 
+
+/* Nach dem Loslassen oder Verstreuen gleiten sie an ihren Platz */
+.magnet.gleitet {
+  transition: left 0.5s cubic-bezier(.65, 0, .35, 1),
+              top 0.5s cubic-bezier(.65, 0, .35, 1),
+              transform 0.2s;
+}
+ 
+/* Beim Halten: etwas größer */
+.magnet.gehalten {
+  transform: rotate(var(--rot, 0deg)) scale(1.15);
+  cursor: grabbing;
+}
+ 
+/* In der Lücke: gerade und etwas größer */
+.magnet.drin {
+  --rot: 0deg;
+  transform: scale(1.1);
+}
+ 
+
+/* Auf dem Screen "Was?" sind die Formen im Hintergrund ausgeblendet */
+body[data-screen="was"] .form {
+  opacity: 0;
+}
+
+/* Haken-Button: erscheint, sobald ein Zettel in der Lücke liegt */
+.haken {
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.5) rotate(-15deg);
+  transition: opacity 0.3s,
+              transform 0.4s cubic-bezier(.34, 1.56, .64, 1),
+              visibility 0.4s;
+}
+
+/* "Wenn im Screen #was eine Lücke mit der Klasse voll existiert, zeig den Haken" */
+#was:has(.luecke.voll) .haken {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
