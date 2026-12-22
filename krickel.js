@@ -95,8 +95,9 @@ function krickel(el, stil, optionen = {}) {
 // Welche Elemente bekommen welchen Stil?
 document.querySelectorAll("button.menu").forEach(el => krickel(el, "menu"));
 document.querySelectorAll("button:not(.menu, .klein)").forEach(el => krickel(el, "gross"));
-document.querySelectorAll("button.klein").forEach(el => krickel(el, "klein"));
+document.querySelectorAll("button.klein:not(.weiss)").forEach(el => krickel(el, "klein"));
+document.querySelectorAll("button.weiss").forEach(el => krickel(el, "zettel"));
 document.querySelectorAll("h1").forEach(el => krickel(el, "gross", { linie: true }));
 document.querySelectorAll("h2").forEach(el => krickel(el, "klein", { linie: true }));
 document.querySelectorAll(".geschlecht").forEach(el => krickel(el, "gross"));
-document.querySelectorAll(".feld").forEach(el => krickel(el, "klein", { unten: true }));
+document.querySelectorAll(".feld, .info-zeile").forEach(el => krickel(el, "klein", { unten: true }));

@@ -1,4 +1,4 @@
-// los.js – Screen "Los geht's!": fasst alles zusammen und zeigt die passenden Formen
+// los.js – Screen "Los": fasst alles zusammen und zeigt die passenden Formen
 // Braucht in index.html VOR dieser Datei: krickel.js, was.js und wann.js
 
 (() => {
@@ -46,7 +46,7 @@
 
       img.onload = () => {
         const ratio = img.naturalWidth ? img.naturalHeight / img.naturalWidth : 1;
-        const w = zufall(250, 400), h = w * ratio, cut = zufall(0.3, 0.8), edge = kanten[i];
+        const w = zufall(250, 350), h = w * ratio, cut = zufall(0.3, 0.8), edge = kanten[i];
 
         let x, y;
         if (edge === 0) { x = zufall(0, W - w); y = -h * cut; }
@@ -69,7 +69,57 @@
   }
 
 
-  // 2. ZUSAMMENFASSUNG: wird jedes Mal neu gefüllt, wenn dieser Screen erscheint
+  // 2. VERSTREUEN: Die Stücke liegen schräg und zufällig verteilt, aber immer in dieser Reihenfolge
+  // von oben nach unten: so, wie sie in der HTML stehen (Aktivität, Zeit, Name, Geschlecht, Alter)
+  function verstreue() {
+    const feld = screen.querySelector(".inhalt");
+    const W = feld.clientWidth, H = feld.clientHeight;
+    const stuecke = [...feld.querySelectorAll(".stueck")]
+      .filter(s => s.offsetWidth > 0);   // leere Stücke (z. B. ohne Geschlecht) auslassen
+
+    // Neigung und Platzbedarf jedes Stücks (gedreht braucht es etwas mehr Platz)
+    const masse = stuecke.map(s => {
+      const w = s.offsetWidth, h = s.offsetHeight;
+      const grad = zufall(-10, 10);
+      const rad = Math.abs(grad) * Math.PI / 180;
+      return {
+        w, h, grad,
+        bw: w * Math.cos(rad) + h * Math.sin(rad),
+        bh: w * Math.sin(rad) + h * Math.cos(rad)
+      };
+    });
+
+    // Gleichmäßige Abstände: der freie Platz wird auf alle Stücke verteilt, aber höchstens
+    // 10 % der Höhe pro Abstand. Bleibt mehr übrig, steht die Gruppe einfach mittig.
+    const n = masse.length;
+    const summeH = masse.reduce((summe, m) => summe + m.bh, 0);
+    const frei = Math.max(0, H - summeH);
+    const luecke = Math.min(frei / (n + 1), H * 0.1);
+    // Jeder Abstand ist ein bisschen anders (75 bis 125 %), damit es nicht starr wirkt
+    const abstaende = masse.slice(1).map(() => luecke * (0.75 + Math.random() * 0.5));
+    const gesamt = summeH + abstaende.reduce((a, b) => a + b, 0);
+    let y = Math.max(0, (H - gesamt) / 2);
+
+    // Zickzack: abwechselnd links und rechts. Womit es beginnt, entscheidet der Zufall.
+    const startLinks = Math.random() < 0.5;
+
+    stuecke.forEach((s, i) => {
+      const m = masse[i];
+      const istLinks = (i % 2 === 0) === startLinks;
+      const freiX = Math.max(0, W - m.bw);                  // so viel Spielraum gibt es nach links und rechts
+      const x = istLinks ? freiX * zufall(0, 0.3)           // linkes Drittel
+                         : freiX * zufall(0.7, 1);          // rechtes Drittel
+      s.style.left = x + (m.bw - m.w) / 2 + "px";
+      s.style.top = y + (m.bh - m.h) / 2 + "px";
+      s.style.setProperty("--rot", m.grad + "deg");
+      s.style.animationDelay = i * 90 + "ms";               // nacheinander aufspringen, von oben nach unten
+      y += m.bh + (abstaende[i] || 0);
+    });
+  }
+
+
+
+  // 3. ZUSAMMENFASSUNG: wird jedes Mal neu gefüllt, wenn dieser Screen erscheint
   document.addEventListener("screen", e => {
     if (e.detail !== "los") return;
 
@@ -86,15 +136,15 @@
     screen.querySelector(".info-name").textContent = name;
     screen.querySelector(".info-alter").textContent = alter;
 
-    const bild = screen.querySelector(".info-geschlecht");
-    if (g) {
-      bild.src = g.parentNode.querySelector("img").src;   // dasselbe Bild wie beim Button
-      bild.alt = g.value;
-      bild.hidden = false;
-    } else {
-      bild.hidden = true;
-    }
+    // Geschlecht: das Symbol vom Button in "Über mich" wird kopiert (egal ob <img> oder <svg>).
+    // "svg:not(.krickel)" überspringt den handgezeichneten Rand, der ebenfalls ein SVG ist.
+    const symbol = screen.querySelector(".info-geschlecht");
+    symbol.innerHTML = "";
+    const quelle = g ? g.parentNode.querySelector("img, svg:not(.krickel)") : null;
+    if (quelle) symbol.appendChild(quelle.cloneNode(true));
+    else if (g) console.warn("Im Geschlechter-Button liegt kein Symbol (<img> oder <svg>).");
 
     formenSetzen(a ? a.rubrik : "");
+    verstreue();
   });
 })();

@@ -1,18 +1,21 @@
-/* los.css – Aussehen des Screens "Los geht's!" */
+/* los.css – Aussehen des Screens "Los" */
 
 /* Der Hintergrund wechselt weich, wenn man diesen Screen öffnet */
 body {
   transition: background-color 0.5s;
 }
 
-body[data-screen="los"] {
+body[data-screen="los"],
+body[data-screen="fertig"] {
   background-color: #2b2b2b;
   color: #fff;
 }
 
 
+/* FORMEN */
 /* Die Formen vom Startscreen werden hier ausgeblendet ... */
-body[data-screen="los"] .form {
+body[data-screen="los"] .form,
+body[data-screen="fertig"] .form {
   opacity: 0;
 }
 
@@ -21,9 +24,12 @@ body[data-screen="los"] .form {
   opacity: 0;
 }
 
-body[data-screen="los"] .form-los {
-  opacity: 1;
-  animation: erscheinen 0.8s;
+body[data-screen="los"] .form-los,
+body[data-screen="fertig"] .form-los {
+  opacity: 0.7;
+  animation: erscheinen 1s;
+  mix-blend-mode: difference;
+  
 }
 
 @keyframes erscheinen {
@@ -31,25 +37,75 @@ body[data-screen="los"] .form-los {
 }
 
 
-/* Inhalt */
+/* DIE VERSTREUTEN STÜCKE */
+/* Das Feld, auf dem sie liegen */
 #los .inhalt {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6vh;
-  padding-top: 4vh;
+  position: relative;
+  margin: 4vh 0 4vh 0;
 }
 
-/* Name, Geschlecht und Alter in einer Reihe */
-.info-reihe {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 5vw;
+/* Jedes Stück liegt frei, leicht gedreht (Winkel und Platz setzt los.js) */
+.stueck {
+  position: absolute;
+  font-size: 10vw;
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(var(--rot, 0deg));
+  /* springt nacheinander auf (die Verzögerung setzt los.js). "poppen" steht in wann.css */
+  animation: poppen 0.5s cubic-bezier(.34, 1.56, .64, 1) backwards;
+}
+
+/* Zettel im Satz */
+#los .zettel-oben {
+  padding: 0.1em 0.3em 0.2em 0.3em;
+  margin-bottom: 2vh;
+}
+
+/* Name und Alter: Text mit Unterstreichung (die Linie zeichnet krickel.js) */
+.info-zeile {
+  position: relative;        /* damit die Unterstreichung am Text sitzt */
+  display: inline-block;
+  padding-bottom: 0.2em;
+  line-height: 1;
+}
+
+/* Das Geschlechtssymbol (los.js kopiert es aus "Über mich" hierher) */
+.info-geschlecht {
+  display: block;
+  filter: invert(1);    
+}
+
+.info-geschlecht img,
+.info-geschlecht svg {
+  display: block;
+  width: 18vw;
+  height: 18vw;
+  object-fit: contain;
+}
+
+#los button.weiss {
+  background-color: #fff;
+  color: #2b2b2b;
+}
+
+button.klein.weiss.hochladen {
   font-size: 5.5vw;
+  padding: 0.2em 0.4em 0.24em 0.4em;
 }
 
-.info-reihe img {
-  height: 10vw;
-  width: auto;
+#fertig button.weiss {
+  background-color: #fff;
+  color: #2b2b2b;
+  padding: 0.2em 0.4em 0.24em 0.4em;
+}
+
+#los h1,
+#fertig h1 {
+  color: #fff;
+}
+
+#los button.menu,
+#fertig button.menu {
+  background-color: #fff !important;
+  color: #2b2b2b;
 }
