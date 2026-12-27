@@ -36,6 +36,11 @@
     const W = window.innerWidth, H = window.innerHeight, half = H / 2;
     // Jede Form bekommt eine andere Kante: 0 oben, 1 rechts oben, 2 unten, 3 links oben, 4 rechts unten
     const kanten = mischen([0, 1, 2, 3, 4]);
+    // Alle Formen haben denselben Strich. Damit er überall gleich dick wirkt, richtet sich die Breite
+    // jeder Form nach ihrer Größe im Intro-Layout (das Objekt "intro" steht in formen.js), mal einem gemeinsamen Faktor.
+    const GROESSE_LOS = 300;   // durchschnittliche Breite einer Form in Pixeln, größer heißt alle Formen größer
+    const mittelIntro = Object.values(intro).reduce((summe, f) => summe + f.size, 0) / Object.keys(intro).length / 100 * W;
+    const faktor = GROESSE_LOS * zufall(0.85, 1.15) / mittelIntro;   // ein Faktor für alle Formen
 
     namen.forEach((name, i) => {
       const img = new Image();
@@ -46,7 +51,7 @@
 
       img.onload = () => {
         const ratio = img.naturalWidth ? img.naturalHeight / img.naturalWidth : 1;
-        const w = zufall(250, 350), h = w * ratio, cut = zufall(0.3, 0.8), edge = kanten[i];
+        const w = intro[name].size / 100 * W * faktor, h = w * ratio, cut = zufall(0.3, 0.8), edge = kanten[i];
 
         let x, y;
         if (edge === 0) { x = zufall(0, W - w); y = -h * cut; }

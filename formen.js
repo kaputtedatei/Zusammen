@@ -27,6 +27,11 @@ if (![2, 4].includes(kanten[blau])) {
 
 
 const W = window.innerWidth, H = window.innerHeight;
+// Alle Formen haben denselben Strich. Damit er überall gleich dick wirkt, bekommen alle Formen
+// denselben Vergrößerungsfaktor (ausgehend von den Größen im Intro-Layout), statt je eine Zufallsbreite.
+const GROESSE = 300;   // durchschnittliche Breite einer Form in Pixeln. Größer heißt alle Formen größer.
+const mittelIntro = formen.reduce((summe, name) => summe + intro[name].size / 100 * W, 0) / formen.length;
+const faktor = GROESSE * rand(0.85, 1.15) / mittelIntro;   // dieser eine Faktor gilt für alle Formen
 
 const geladen = formen.map((name, i) => new Promise(resolve => {
   const img = new Image();
@@ -40,7 +45,7 @@ const geladen = formen.map((name, i) => new Promise(resolve => {
     const ratio = img.naturalWidth ? img.naturalHeight / img.naturalWidth : 1;
 
     // Zielposition (deine bisherige Logik)
-    const w = rand(400, 250);
+    const w = intro[name].size / 100 * W * faktor;   // jede Form hat ihre eigene Größe, aber alle denselben Faktor
     const h = w * ratio;
     const cut = rand(0.8, 0.3);
     const edge = kanten[i];   // 0 oben, 1 rechts oben, 2 unten, 3 links oben, 4 rechts unten
