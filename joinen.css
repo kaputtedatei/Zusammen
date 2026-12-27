@@ -1,0 +1,111 @@
+/* Die Formen vom Startscreen werden hier ausgeblendet, hier schweben eigene */
+body[data-screen="joinen"] .form {
+  opacity: 0;
+}
+
+/* Kein Rand rundherum, damit die Formen bis an den Bildschirmrand schweben dürfen.
+   (section#joinen.screen ist absichtlich so genau, damit es das Padding aus screens.css überstimmt.) */
+section#joinen.screen {
+  padding: 0;
+  overflow: hidden;          /* was über den Rand hinausschwebt, wird abgeschnitten */
+}
+
+/* Überschrift und Leiste bekommen ihren Rand selbst und liegen über den Formen */
+#joinen .kopf {
+  padding: 0 3vh;
+  position: relative;
+  z-index: 5;
+}
+
+#joinen .leiste {
+  padding: 0 3vh 3vh;
+  position: relative;
+  z-index: 5;
+}
+
+#joinen h1 {
+  color: #2B2B2B;
+}
+
+
+/* DAS FELD UND DIE FORMEN */
+.inseln {
+  position: relative;
+  margin-top: 6vh;
+}
+
+.insel {
+  position: absolute;
+  left: 0;
+  top: 0;                    /* joinen.js verschiebt sie über transform */
+  width: var(--b, 48vw);
+  cursor: grab;
+  touch-action: none;   
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+
+.koerper {
+  position: relative;        /* joinen.js dreht den Körper */
+}
+
+.koerper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;      /* getippt wird immer die ganze Form */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Die zweite Kopie der Form liegt exakt darüber und zeigt nur den gestrichelten grauen Umriss
+   (Filter "umriss" in index.html) */
+.koerper .umriss {
+  position: absolute;
+  inset: 0;
+  filter: url(#umriss);
+}
+
+
+/* DIE ETIKETTEN */
+.etikett {
+  position: absolute;
+  left: var(--lx, 50%);
+  top: var(--ly, 50%);
+  transform: translate(-50%, -50%);
+  padding: 0.35em 0.7em 0.45em;
+  font-size: 4.8vw;
+  line-height: 1;
+  white-space: nowrap;
+  color: #2B2B2B;
+  z-index: 2;
+  transition: transform 0.25s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* Beim Antippen wächst das Etikett kurz */
+.insel:active .etikett {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+/* Farbe je Rubrik (die Variablen stehen oben in was.css) */
+.insel[data-rubrik="musik"]    .etikett { background-color: var(--musik); }
+.insel[data-rubrik="kunst"]    .etikett { background-color: var(--kunst); }
+.insel[data-rubrik="sport"]    .etikett { background-color: var(--sport); }
+.insel[data-rubrik="chillen"]  .etikett { background-color: var(--chillen); }
+.insel[data-rubrik="arbeiten"] .etikett { background-color: var(--arbeiten); }
+
+
+
+
+/* Beim Halten: die Form wirkt etwas angehoben */
+.koerper img {
+  transition: transform 0.2s;
+}
+
+.insel.gehalten {
+  cursor: grabbing;
+}
+
+.insel.gehalten .koerper img {
+  transform: scale(1.05);
+}

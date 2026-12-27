@@ -1,0 +1,135 @@
+/* vorschlaege.css – Screen "Vorschläge": die Kartentreppe einer Rubrik */
+
+/* Die Formen vom Startscreen werden hier ausgeblendet */
+body[data-screen="vorschlaege"] .form {
+  opacity: 0;
+}
+
+/* Der Hintergrund bekommt die Farbe der Rubrik */
+body[data-screen="vorschlaege"]:has(#vorschlaege[data-rubrik="musik"])    { background-color: var(--musik); }
+body[data-screen="vorschlaege"]:has(#vorschlaege[data-rubrik="kunst"])    { background-color: var(--kunst); }
+body[data-screen="vorschlaege"]:has(#vorschlaege[data-rubrik="sport"])    { background-color: var(--sport); }
+body[data-screen="vorschlaege"]:has(#vorschlaege[data-rubrik="chillen"])  { background-color: var(--chillen); }
+body[data-screen="vorschlaege"]:has(#vorschlaege[data-rubrik="arbeiten"]) { background-color: var(--arbeiten); }
+
+
+/* Die Rubrik oben: derselbe Zettel wie im Satz, nur größer (Farbe kommt aus wann.css) */
+/* Die Rubrik oben sitzt an derselben Stelle wie die h1 der anderen Screens */
+#vorschlaege-kopf {
+  font-size: 10vw;
+  margin: 0.67em 0;  
+}
+
+/* Der Zettel ist durch sein Padding höher als eine Textzeile, das gleichen wir hier aus */
+#vorschlaege-kopf .zettel-oben {
+  margin: -0.5vw 0;
+  padding: 0.2em 0.4em 0.2em 0.4em;
+  background-color: #2b2b2b;
+  color: #fff;
+}
+
+
+/* DIE TREPPE */
+.treppe {
+  position: relative;
+  touch-action: none;        /* Wischen bewegt die Karten statt die Seite */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.leer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12vw;
+  margin: 0;
+  text-align: center;
+  font-size: 5.5vw;
+  opacity: 0.5;
+}
+
+
+/* EINE KARTE */
+.karte {
+  position: absolute;
+  left: calc(50% - var(--kb) * 0.5vw);
+  bottom: calc(var(--unten) * 1vw);
+  width: calc(var(--kb) * 1vw);
+  height: calc(var(--kh) * 1vw);
+  transform-origin: 50% 100%;           /* die Karten schrumpfen zur Unterkante hin */
+  font-size: 4.8vw;                     /* wie die Zettel in "Was?" */
+  line-height: 1.1;
+  color: #2B2B2B;
+  background-color: #fff;
+  --rand: #aaa;                         /* grauer Rand (krickel.js liest das) */
+  transition: transform 0.5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* Bis die Unterstreichungen gezeichnet sind, bleiben die Karten unsichtbar und gerade.
+   Danach fahren sie ein und ordnen sich zur Treppe. */
+.karte:not(.bereit) {
+  visibility: hidden;
+}
+
+.karte.bereit {
+  /* --i ist die Stufe der Karte (0 = ganz vorn). Hinten liegt sie höher und kleiner. */
+  transform: translateY(calc(var(--i) * var(--stufe) * -1vw))
+             scale(calc(1 - var(--i) * var(--skala)))
+             rotate(var(--kipp, 0deg));
+  animation: einfahren 0.6s cubic-bezier(.34, 1.56, .64, 1) backwards;
+  animation-delay: calc(var(--i) * 60ms);
+}
+
+@keyframes einfahren {
+  from { transform: translateY(70vh) rotate(6deg); }
+  from { transform: translateY(70vh) scale(1) rotate(6deg); }
+}
+
+/* Die Karte, über die du gerade wischst: sie fährt nach vorn, ganz nach unten, und liegt über allen */
+.karte.bereit.oben {
+  --kipp: -1.5deg;
+}
+
+.karte-titel {
+  position: absolute;
+  left: 4vw;
+  top: 2vw;
+  max-width: 52%;
+  padding-bottom: 0.2em;                /* Platz für die Unterstreichung */
+}
+
+/* Die Form: groß, rechts, in ihrer eigenen Schräglage (--dreh setzt vorschlaege.js) */
+.karte-form {
+  position: absolute;
+  right: 5%;
+  top: 6%;
+  width: 44%;
+  height: auto;
+  transform: rotate(calc(var(--dreh) * 1deg));
+  transition: transform 0.5s cubic-bezier(.34, 1.56, .64, 1);
+  pointer-events: none;
+}
+
+.karte.oben .karte-form {
+  transform: rotate(calc((var(--dreh) + 12) * 1deg)) scale(1.06);
+}
+
+.karte-info {
+  position: absolute;
+  left: 4vw;
+  bottom: 3vw;
+  font-size: 4vw;
+  opacity: 0.7;
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .karte.bereit { animation: none; }
+}
+
+
+#vorschlaege button.klein {
+  color: #2b2b2b;
+}

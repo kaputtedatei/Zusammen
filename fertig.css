@@ -1,0 +1,19 @@
+body[data-screen="fertig"] {
+  background-color: #2b2b2b;
+  color: #fff;
+}
+
+body[data-screen="fertig"] .form-los {
+  opacity: 1;
+  animation: erscheinen 1s;
+  mix-blend-mode: difference; 
+}
+
+#fertig h1 {
+  color: #fff;
+}
+
+#fertig button.menu {
+  background-color: #fff !important;
+  color: #2b2b2b;
+}

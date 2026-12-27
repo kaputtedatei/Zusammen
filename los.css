@@ -5,10 +5,9 @@ body {
   transition: background-color 0.5s;
 }
 
-body[data-screen="los"],
-body[data-screen="fertig"] {
-  background-color: #2b2b2b;
-  color: #fff;
+body[data-screen="los"] {
+  background-color: #fff;
+  color: #2b2b2b;
 }
 
 
@@ -24,17 +23,20 @@ body[data-screen="fertig"] .form {
   opacity: 0;
 }
 
-body[data-screen="los"] .form-los,
-body[data-screen="fertig"] .form-los {
+body[data-screen="los"] .form-los {
   opacity: 0.7;
   animation: erscheinen 1s;
-  mix-blend-mode: difference;
-  
+  mix-blend-mode: multiply; 
 }
 
 @keyframes erscheinen {
   from { opacity: 0; }
 }
+
+
+
+
+
 
 
 /* DIE VERSTREUTEN STÜCKE */
@@ -84,8 +86,8 @@ body[data-screen="fertig"] .form-los {
 }
 
 #los button.weiss {
-  background-color: #fff;
-  color: #2b2b2b;
+  background-color: #2b2b2b;
+  color: #fff;
 }
 
 button.klein.weiss.hochladen {
@@ -93,19 +95,11 @@ button.klein.weiss.hochladen {
   padding: 0.2em 0.4em 0.24em 0.4em;
 }
 
-#fertig button.weiss {
-  background-color: #fff;
+#los h1 {
   color: #2b2b2b;
-  padding: 0.2em 0.4em 0.24em 0.4em;
 }
 
-#los h1,
-#fertig h1 {
+#los button.menu{
+  background-color: #2b2b2b !important;
   color: #fff;
-}
-
-#los button.menu,
-#fertig button.menu {
-  background-color: #fff !important;
-  color: #2b2b2b;
 }
