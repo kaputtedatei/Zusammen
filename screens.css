@@ -28,9 +28,3 @@ body {
   display: flex;
   justify-content: space-between;
 }
-
-/* Das schwarze Brett bekommt den dunklen Hintergrund (vorher: Klasse .schwarzesbrett) */
-body[data-screen="brett"] {
-  background-color: #2B2B2B;
-  color: #fff;
-}

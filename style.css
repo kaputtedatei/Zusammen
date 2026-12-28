@@ -1,18 +1,5 @@
-/* 
-Aufbau
-
-1. Main
-2. Text
-3. Buttons
-4. Schwarzes Brett
-5. Anderes
-*/
-
-
-
-
-
 /* Main */
+
 :root {
   --musik:    #FFB2E8;
   --kunst:    #669AFF;
@@ -31,10 +18,6 @@ body {
   display: grid;
   grid-template-rows: 20% 60% 20%;
   height: 100vh;
-}
-
-button {
-  font-family: 'elza', sans-serif;
 }
 
 #col1 {
@@ -108,14 +91,15 @@ h1, h2, h3, h4, h5, h6, button {
 /* Buttons */
 
 button {
+  font-family: 'elza', sans-serif;
   font-size: 10vw;
   font-weight: 500;
   line-height: normal;
-  padding: 0.08em 0.4em 0.15em 0.4em;
+  padding: 0.05em 0.3em 0.13em 0.3em;
   border: none;
   background: none;
   color: #2B2B2B;
-  margin-top: 3vh;
+  margin-top: 2vh;
 }
 
 button.klein {
@@ -133,6 +117,25 @@ button.menu {
   background-color: #2B2B2B !important;
   font-weight: 500;
 }
+
+/* Farbige Füllung innerhalb des handgezeichneten Rands */
+button:not(.menu, .klein) {
+  isolation: isolate;                  /* Rand und Füllung bleiben hinter dem Text, aber im Button */
+}
+
+button:not(.menu, .klein) .krickel {
+  z-index: -1;                         /* sonst läge die Füllung über dem Text */
+}
+
+button:not(.menu, .klein) .krickel path {
+  fill: var(--fuellung, transparent);  /* die Farbe kommt aus --fuellung (siehe unten) */
+  transition: fill 0.25s;
+}
+
+/* Die Füllung pro Button (die Farben sind Beispiele aus deiner Palette) */
+button.vorschlagen { --fuellung: #ffffff; }
+button.joinen      { --fuellung: #fff; }
+button.orte     { --fuellung: #Fff; }
 
 
 
@@ -191,7 +194,6 @@ body.intro > :not(#intro):not(.form):not(svg) {
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  /* mix-blend-mode: difference; */
 }
 
 .krackel {
