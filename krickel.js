@@ -3,7 +3,8 @@ const STILE = {
   gross: { step: 1,   jitter: 2, width: 2.5, gap: -1 },
   klein: { step: 0.5, jitter: 1, width: 1.5, gap: 4 },
   menu:  { step: 0.1, jitter: 4, width: 0.5, gap: 4, gefuellt: true },
-  zettel: { step: 0.5, jitter: 1, width: 1.5, gap: 4, gefuellt: true }
+  zettel: { step: 0.5, jitter: 1, width: 1.5, gap: 4, gefuellt: true },
+  tabelle: { step: 0.5, jitter: 0.8, width: 1, gap: 4 }
 };
 
 

@@ -9,8 +9,14 @@ const intro = {
   multieck: { x: 42, y: 60, size: 52, rot: 0,   z: 1 },  // blau, unten links
   dreieck:  { x: 70, y: 70, size: 44, rot: 0,   z: 2 }   // orange, unten rechts
 };
-const DAUER_INTRO = 2000;  // ms, die der Intro-Screen sichtbar bleibt
-const DAUER_ANIM  = 1200;  // ms, die das Gleiten dauert
+
+
+
+const DAUER_INTRO = 1000;  // ms, die der Intro-Screen sichtbar bleibt
+const DAUER_ANIM  = 1000;  // ms, die das Gleiten dauert
+
+
+
 
 // Zufälliger Startpunkt, damit nicht immer dieselbe Form an derselben Kante landet
 const start = Math.floor(Math.random() * 5);
@@ -47,7 +53,7 @@ const geladen = formen.map((name, i) => new Promise(resolve => {
     // Zielposition (deine bisherige Logik)
     const w = intro[name].size / 100 * W * faktor;   // jede Form hat ihre eigene Größe, aber alle denselben Faktor
     const h = w * ratio;
-    const cut = rand(0.8, 0.3);
+    const cut = rand(0.8, 0.6);
     const edge = kanten[i];   // 0 oben, 1 rechts oben, 2 unten, 3 links oben, 4 rechts unten
 
     const half = H / 2;

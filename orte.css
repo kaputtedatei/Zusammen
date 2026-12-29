@@ -1,86 +1,205 @@
+/* orte.css – Screen "Orte der Begegnung": Liste mit Verlaufszeilen und Infofeld mit Ziehgriff */
 
+/* Die Formen vom Startscreen werden hier ausgeblendet */
 body[data-screen="orte"] .form {
   opacity: 0;
 }
 
-/* Orte-Bildschirm */
-
-#orte {
-  overflow: hidden;
-  padding-left: 0;
-  padding-right: 0;
+section#orte.screen {
+  position: relative;        /* Bezugspunkt für die Leiste */
+  padding: 0;
 }
 
-/* Scrollbarer Bereich */
+/* Die Leiste liegt über dem Inhalt. Nur der Pfeil ist zu sehen und antippbar. */
+#orte .leiste {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 0 3vh 3vh;
+  pointer-events: none;      /* die Fläche zwischen den Buttons lässt Tipps durch zur Liste */
+}
 
-.orte-bereich {
-  width: 100%;
+#orte .leiste button {
+  pointer-events: auto;
+}
+
+#orte #col1 {
+  padding: 0 3vh;
+}
+
+
+
+/* DAS FELD: oben die Liste, unten das Infofeld */
+.orte-feld {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;             /* sonst wächst das Feld mit der Liste und scrollt nicht */
+  overflow: hidden;
+}
+
+
+/* DIE LISTE */
+.orte-liste {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;          /* hier scrollt die Liste */
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding-bottom: 20vw;
+}
+
+.ort-zeile {
+  position: relative;        /* damit die gekrickelte Linie an der Zeile sitzt */
+  display: flex;
+  text-align: left;
+  justify-content: space-between;
+  gap: 3vw;
+  padding: 3.5vw 6vw;
+  font-size: 6vw;
+  line-height: 1.1;
+  color: #2B2B2B;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: padding-left 0.35s cubic-bezier(.34, 1.56, .64, 1), background-color 0.2s;
+}
+
+/* Die geöffnete Zeile rückt ein Stück ein und bekommt einen hellgrauen Hintergrund */
+.ort-zeile.gewaehlt {
+  padding-left: 8vw;
+  background-color: #ddd;
+}
+
+.ort-zeile:active {
+  filter: brightness(0.96);
+}
+
+.ort-text {
+  flex: 1 1 auto;
+  min-width: 0;              /* lange Namen dürfen umbrechen */
+}
+
+.ort-name {
+  display: block;
+}
+
+/* Die kleinen Formen der Rubriken, dunkel, damit sie auf jeder Farbe zu sehen sind */
+.ort-formen {
+  display: flex;
+  gap: 1.5vw;
+  flex: none;
+}
+
+.ort-formen img {
+  height: auto;
+  width: 8vw;
+}
+
+
+
+
+
+
+
+
+
+/* DAS INFOFELD */
+.orte-info {
+  flex: 0 0 auto;
+  height: 0;                 /* orte.js setzt die Höhe beim Öffnen und Ziehen */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: height 0.5s cubic-bezier(.34, 1.3, .64, 1);
+}
+
+.orte-info.zieht {
+  transition: none;          /* beim Ziehen darf nichts nachhinken */
+}
+
+.orte-griff {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 4vw 0 8vw;
+  touch-action: none;        /* Ziehen verschiebt den Griff statt die Seite */
+  cursor: grab;
+  background-color: #2B2B2B;
+}
+
+.orte-griff span {
+  display: block;
+  width: 10vw;
+  height: 1vw;
+  background: #fff;
+}
+
+.orte-inhalt {
+  flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  overflow-x: hidden;
-  margin-top: 4vh;
-}
-
-/* Tabelle */
-
-.orte-tabelle {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-  border-spacing: 0;
-  margin: 0;
-}
-
-/* Spaltenbreiten */
-
-.orte-tabelle td:nth-child(1) {
-  width: 70%;
-}
-
-.orte-tabelle td:nth-child(2) {
-  width: 30%;
-}
-
-/* Zellen */
-
-.orte-tabelle td {
-  padding: 0;
-  margin: 0;
-  vertical-align: middle;
-}
-
-/* Klickbare Zellen */
-
-.ort-zelle {
-  width: 100%;
-  min-height: 6vh;
-  margin: 0;
-  padding: 0 1em;
-
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-
-  border: none;
-  background: transparent;
-  font: inherit;
-  font-size: 4.8vw;
+  padding: 0 6vw 20vw; 
+  font-size: 4.8vw;          /* wie die Zettel */
+  line-height: 1.25;
+  color: #fff;
+  background-color: #2b2b2b;
+  touch-action: pan-y;
   text-align: left;
-  box-sizing: border-box;
 }
 
-/* SVGs */
-
-.ort-svg-zelle svg {
-  max-width: 100%;
-  max-height: 6vh;
+.ort-titel {
+  font-size: 6vw;
+  line-height: 1.05;
 }
 
-/* Beschreibung */
+.ort-untertitel {
+  margin-top: 1vw;
+  font-size: 4.8vw;
+  opacity: 0.7;
+}
 
-.ort-beschreibung-inhalt {
-  width: 100%;
-  padding: 2vh 1em;
-  box-sizing: border-box;
-  line-height: 1.5;
+.ort-chips {
+  margin: 3vw 0 2vw;
+}
+
+/* Die Rubriken als weiße Zettel mit handgezeichnetem Rand */
+.ort-chip {
+  position: relative;
+  display: inline-block;
+  margin: 0 2vw 2vw 0;
+  padding: 0.2em 0.5em 0.3em;
+  font-size: 4.8vw;
+  line-height: 1;
+  color: #2b2b2b;
+}
+
+.ort-chip[data-rubrik="musik"]    { background-color: var(--musik); }
+.ort-chip[data-rubrik="kunst"]    { background-color: var(--kunst); }
+.ort-chip[data-rubrik="sport"]    { background-color: var(--sport); }
+.ort-chip[data-rubrik="chillen"]  { background-color: var(--chillen); }
+.ort-chip[data-rubrik="arbeiten"] { background-color: var(--arbeiten); }
+
+.ort-beschreibung {
+  margin: 10vw 0 3vw;
+}
+
+.ort-detail {
+  margin: 4vw 0 0;
+}
+
+.ort-label {
+  display: block;
+  font-size: 4.8vw;
+  opacity: 0.7;
+  margin: 4vw 0 0;
+}
+
+/* Die Linie oben am Infofeld */
+.orte-linie {
+  position: relative;
+  flex: none;
+  height: 4px;
 }
