@@ -70,7 +70,7 @@
   });
 
 
-  // 3. ANZEIGE ZUM TESTEN
+  /* // 3. ANZEIGE ZUM TESTEN
   let feld = null;
   function anzeigen() {
     if (!ANZEIGE) return;
@@ -87,5 +87,5 @@
     setTimeout(() => {
       if (!N.aktiv) { anzeigen(); feld.textContent = "keine Sensorwerte (HTTPS? Erlaubnis?)"; }
     }, 3000);
-  }
+  } */
 })();
