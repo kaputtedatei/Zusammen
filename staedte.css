@@ -54,6 +54,7 @@ section#staedte.screen {
   height: auto;
   transform: rotate(calc(var(--dreh, 0) * 1deg));
   animation: erscheinen 1s;  /* "erscheinen" steht in los.css */
+  z-index:4;
 }
 
 
@@ -100,5 +101,5 @@ section#staedte.screen {
 
 .stadt:has(input:checked) {
   --s: 1.05;
-  z-index: 2;                                /* die gewählte Stadt liegt über den anderen */
+  z-index: 5;                                /* die gewählte Stadt liegt über den anderen */
 }

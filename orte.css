@@ -204,6 +204,10 @@ section#orte.screen {
   margin: 4vw 0 0;
 }
 
+.ort-oeffnung {
+  color: #777;
+}
+
 /* Die Linie oben am Infofeld */
 .orte-linie {
   position: relative;

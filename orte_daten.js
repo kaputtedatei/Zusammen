@@ -56,17 +56,17 @@ const ORTE = [
     name: "Café Vers", lage: "//Info", rubriken: ["chillen", "musik", "kunst", "arbeiten"],
     beschreibung: [
       "Literatur- und Kulturcafé, das als offener Treffpunkt für Literaturinteressierte dient. Neben Kaffee und einer gemütlichen Atmosphäre zum Lesen, Arbeiten und Begegnen bietet es Raum für Lesungen, Buchclubs, Gespräche und weitere Literatur- und Kulturveranstaltungen.",
-          { text: "Mehr Info auf der Website", url: "https://cafe-vers.com/" },
+          { text: "Website", url: "https://cafe-vers.com/" },
     ],
-    oeffnung: "XXX"
+    oeffnung: "DI-SA: 10-22, SO: 11-18"
   },
   {
     name: "Chico Mendes", lage: "//Info", rubriken: ["chillen", "musik", "arbeiten"],
     beschreibung: [
       "Ein von der Katholischen Hochschulgemeinde betriebener Begegnungsort, der tagsüber als Lerncafé dient und abends zur Spielekneipe wird. Neben einer großen Auswahl an Gesellschaftsspielen gibt es regelmäßige Spieleabende, Karaoke, Konzerte und eine Kegelbahn.",
-      { text: "Mehr Info auf Insta", url: "https://www.instagram.com/chicomendesaachen/" },
+      { text: "Instagram", url: "https://www.instagram.com/chicomendesaachen/" },
     ],
-    oeffnung: "XXX"
+    oeffnung: "MO-FR: ab 9, SA: ab 18"
   },
   {
     name: "Katapult", lage: "//Info", rubriken: ["sport", "chillen", "musik", "kunst"],
