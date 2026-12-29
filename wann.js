@@ -1,6 +1,7 @@
-// wann.js – Screen "Wann?": Zeit wählen (antippen oder nach oben in den Satz ziehen)
-// Braucht: krickel.js und was.js müssen in index.html VOR dieser Datei stehen.
+// Screen "Wann?": Zeit wählen (antippen oder nach oben in den Satz ziehen)
+// braucht: krickel.js und was.js müssen in index.html VOR dieser Datei stehen.
  
+
 // Alles steht in (() => { ... })(), einem eigenen abgeschlossenen Bereich.
 // So kann kein Name mit einer anderen Datei kollidieren (wie vorhin bei "rand").
 (() => {

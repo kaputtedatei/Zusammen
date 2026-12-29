@@ -1,5 +1,6 @@
-// joinen.js – Screen "Joinen": Die Formen wandern mit der Neigung des Handys.
-// Braucht in index.html VOR dieser Datei: krickel.js und neigung.js
+// zeigt Formen, die durch neigung.js bewegt werden
+// braucht in index.html VOR dieser Datei: krickel.js und neigung.js
+
 
 (() => {
   const screen = document.querySelector("#joinen");

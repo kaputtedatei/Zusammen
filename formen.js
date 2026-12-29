@@ -1,3 +1,7 @@
+// erstellt die Formen im Intro-Screen und animiert sie zu den Rändern
+
+
+
 const formen = ["dreieck", "kreis", "multieck", "pfad", "viereck"];
 const rand = (min, max) => min + Math.random() * (max - min);
 

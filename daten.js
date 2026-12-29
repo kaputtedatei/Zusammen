@@ -1,5 +1,7 @@
-// daten.js – hier stehen alle Inhalte, die sich nicht ändern: Rubriken und Aktivitäten
+// enthält Informationen zu Rubriken und Mockup-Aktivitäten für den Screen "Was?"
  
+
+
 // Die fünf Rubriken. Jede hat einen Schlüssel (z. B. "musik") und diese Eigenschaften:
 //   name    = Anzeigename
 //   kuerzel = Buchstabe für die Tags (M, K, S, C, A)

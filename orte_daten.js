@@ -1,10 +1,6 @@
-// orte-daten.js – die "Datenbank" für den Screen "Orte der Begegnung"
-// Eine Zeile pro Ort. ACHTUNG: Das sind Beispiele mit allgemeinen Texten. Bitte Angaben prüfen und ersetzen!
-//   name         = Name des Orts
-//   lage         = wo er liegt (steht klein unter dem Namen)
-//   rubriken     = was dort möglich ist: musik, kunst, sport, chillen, arbeiten (bis zu drei, sonst wird der Verlauf zu bunt)
-//   beschreibung = ein, zwei Sätze zum Ort
-//   oeffnung     = wann man dort hinkann
+// beinhaltet Informationen zu den Orten des Orte-Screens
+
+
 
 const ORTE = [
 
@@ -15,7 +11,7 @@ const ORTE = [
     oeffnung: "XXX"
   },
   {
-    name: "Kimiko", lage: "//Info", rubriken: ["musik", "kunst"],
+    name: "Kimiko", lage: "//Info", rubriken: ["musik"],
     beschreibung: "XXX",
     oeffnung: "XXX"
   },
@@ -30,11 +26,15 @@ const ORTE = [
     oeffnung: "XXX"
   },
   {
-    name: "Stadtglühen", lage: "//Info", rubriken: ["chillen", "musik", "kunst"],
+    name: "Stadtglühen", lage: "//Info", rubriken: ["chillen", "musik"],
     beschreibung: "XXX",
     oeffnung: "XXX"
   },
-  
+  {
+    name: "OpenHof", lage: "//Info", rubriken: ["chillen", "musik", "kunst"],
+    beschreibung: "XXX",
+    oeffnung: "XXX"
+  },
   
   
   
@@ -54,12 +54,18 @@ const ORTE = [
   },
   {
     name: "Café Vers", lage: "//Info", rubriken: ["chillen", "musik", "kunst", "arbeiten"],
-    beschreibung: "XXX",
+    beschreibung: [
+      "Literatur- und Kulturcafé, das als offener Treffpunkt für Literaturinteressierte dient. Neben Kaffee und einer gemütlichen Atmosphäre zum Lesen, Arbeiten und Begegnen bietet es Raum für Lesungen, Buchclubs, Gespräche und weitere Literatur- und Kulturveranstaltungen.",
+          { text: "Mehr Info auf der Website", url: "https://cafe-vers.com/" },
+    ],
     oeffnung: "XXX"
   },
   {
     name: "Chico Mendes", lage: "//Info", rubriken: ["chillen", "musik", "arbeiten"],
-    beschreibung: "XXX",
+    beschreibung: [
+      "Ein von der Katholischen Hochschulgemeinde betriebener Begegnungsort, der tagsüber als Lerncafé dient und abends zur Spielekneipe wird. Neben einer großen Auswahl an Gesellschaftsspielen gibt es regelmäßige Spieleabende, Karaoke, Konzerte und eine Kegelbahn.",
+      { text: "Mehr Info auf Insta", url: "https://www.instagram.com/chicomendesaachen/" },
+    ],
     oeffnung: "XXX"
   },
   {
@@ -162,10 +168,19 @@ const ORTE = [
   
   
   
-  
-  /* random */
+    /* Uni */
   {
-    name: "VHS Aachen", lage: "//Info", rubriken: ["sport", "chillen", "musik", "kunst"],
+    name: "RWTH Bib", lage: "//Info", rubriken: ["arbeiten"],
+    beschreibung: "XXX",
+    oeffnung: "XXX"
+  },
+  {
+    name: "Mogam", lage: "//Info", rubriken: ["arbeiten"],
+    beschreibung: "XXX",
+    oeffnung: "XXX"
+  },
+  {
+    name: "Campusgarten", lage: "//Info", rubriken: ["chillen"],
     beschreibung: "XXX",
     oeffnung: "XXX"
   },
@@ -174,7 +189,71 @@ const ORTE = [
     beschreibung: "XXX",
     oeffnung: "XXX"
   },
-
+  {
+    name: "Unikino", lage: "//Info", rubriken: ["chillen"],
+    beschreibung: "XXX",
+    oeffnung: "XXX"
+  },
+    
+  
+  
+  
+  
+  
+  /* Kultur */
+  {
+    name: "diffus.space", lage: "//Info", rubriken: ["chillen", "musik", "kunst"],
+    beschreibung: "XXX",
+    oeffnung: "XXX"
+  },
+  {
+    name: "die Raststätte", lage: "//Info", rubriken: ["chillen", "kunst"],
+    beschreibung: "XXX",
+    oeffnung: "XXX"
+  },
+  {
+    name: "Annahalle", lage: "//Info", rubriken: ["chillen", "kunst"],
+    beschreibung:
+    "Vielseitig nutzbarer Veranstaltungs- und Begegnungsraum in der Aachener Innenstadt, der unter anderem für kulturelle Veranstaltungen, kreative Projekte, Pop-up-Angebote und gemeinschaftliche Aktionen genutzt wird.",
+    oeffnung: "XXX"
+  },
+  {
+    name: "Gemeinschaftsgarten HirschGrün", lage: "//Info", rubriken: ["chillen"],
+    beschreibung: "XXX",
+    oeffnung: "XXX"
+  },
+  {
+    name: "Apollo", lage: "//Info", rubriken: ["chillen", "kunst"],
+    beschreibung: "XXX",
+    oeffnung: "XXX"
+  },
+  {
+    name: "Institut Francais", lage: "//Info", rubriken: ["chillen"],
+    beschreibung: "XXX",
+    oeffnung: "XXX"
+  },
+  {
+    name: "KingzCorner", lage: "//Info", rubriken: ["chillen", "kunst", "musik"],
+    beschreibung: "XXX",
+    oeffnung: "XXX"
+  },
+  {
+    name: "Ludwigforum", lage: "//Info", rubriken: ["kunst"],
+    beschreibung: "XXX",
+    oeffnung: "XXX"
+  },
+      
+  
+  
+  
+  
+  
+  /* random */
+  {
+    name: "VHS Aachen", lage: "//Info", rubriken: ["sport", "chillen", "musik", "kunst"],
+    beschreibung: "XXX",
+    oeffnung: "XXX"
+  },
 ];
 
 
@@ -185,3 +264,11 @@ const ORTE = [
 ORTE.sort((a, b) =>
   a.name.localeCompare(b.name, "de", { sensitivity: "base" })
 );
+
+const RUBRIKEN_REIHENFOLGE = ["chillen", "sport", "kunst", "musik", "arbeiten"];
+
+ORTE.forEach(ort => {
+  ort.rubriken.sort((a, b) =>
+    RUBRIKEN_REIHENFOLGE.indexOf(a) - RUBRIKEN_REIHENFOLGE.indexOf(b)
+  );
+});

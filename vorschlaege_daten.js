@@ -1,9 +1,6 @@
-// vorschlaege-daten.js – ausgedachte Vorschläge, bis wir echte speichern und laden
-// Eine Zeile pro Vorschlag. Texte kannst du frei ändern, Zeilen kopieren oder löschen.
-//   was    = die Aktivität (steht oben auf der Karte)
-//   rubrik = musik, kunst, sport, chillen oder arbeiten
-//   wann   = eine der Zeiten aus der Liste ZEITEN unten
-//   name, alter = wer vorschlägt
+// enthält ausgedachte Mockup-Vorschläge für die Karten in "joinen"
+
+
 
 // Die Reihenfolge entspricht deiner Walze. Die früheste Zeit liegt ganz vorn auf der Treppe.
 const ZEITEN = ["heute", "morgen", "am Wochenende", "diese Woche", "nächste Woche", "ist egal", "weiß noch nicht"];

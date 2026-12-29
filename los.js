@@ -1,5 +1,6 @@
-// los.js – Screen "Los": fasst alles zusammen und zeigt die passenden Formen
-// Braucht in index.html VOR dieser Datei: krickel.js, was.js und wann.js
+// fasst alle Angaben aus "vorschlagen" zusammen und zeigt die passenden Formen
+// braucht in index.html VOR dieser Datei: krickel.js, was.js und wann.js
+
 
 (() => {
   const screen = document.querySelector("#los");

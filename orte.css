@@ -70,7 +70,8 @@ section#orte.screen {
 /* Die geöffnete Zeile rückt ein Stück ein und bekommt einen hellgrauen Hintergrund */
 .ort-zeile.gewaehlt {
   padding-left: 8vw;
-  background-color: #ddd;
+  background-color: #2b2b2b;
+  color: #fff;
 }
 
 .ort-zeile:active {
@@ -95,7 +96,7 @@ section#orte.screen {
 
 .ort-formen img {
   height: auto;
-  width: 8vw;
+  width: 9vw;
 }
 
 
@@ -151,7 +152,7 @@ section#orte.screen {
 }
 
 .ort-titel {
-  font-size: 6vw;
+  font-size: 0vw;
   line-height: 1.05;
 }
 
@@ -184,6 +185,12 @@ section#orte.screen {
 
 .ort-beschreibung {
   margin: 10vw 0 3vw;
+}
+
+.ort-beschreibung a {
+  color: #669aff;
+  text-decoration: underline;
+  text-underline-offset: 0.6vw;
 }
 
 .ort-detail {

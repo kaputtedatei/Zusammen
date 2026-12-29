@@ -1,3 +1,7 @@
+// zeichnet krickelige Linien und wendet diese auf Elemente an
+
+
+
 // 1. EINSTELLUNGEN
 const STILE = {
   gross: { step: 1,   jitter: 2, width: 2.5, gap: -1 },

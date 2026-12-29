@@ -1,5 +1,5 @@
-// neigung.js – liefert die Neigung des Handys als zwei einfache Werte, die alle Screens nutzen können
-//
+// liefert die Neigung des Handys als zwei einfache Werte, die alle Screens nutzen können
+
 //   Neigung.x       -1 (nach links gekippt) bis +1 (nach rechts gekippt)
 //   Neigung.y       -1 (mehr in die Waagerechte, oben vom Körper weg) bis +1 (mehr in die Senkrechte, oben zum Körper hin)
 //   Neigung.aktiv   true, sobald Messwerte ankommen
@@ -7,6 +7,8 @@
 //
 // Am Rechner ohne Sensor: Shift gedrückt halten und die Maus bewegen simuliert das Kippen.
 // Am Handy muss die Seite über HTTPS oder localhost laufen, sonst liefert der Browser keine Sensorwerte.
+
+
 
 (() => {
   const BEREICH = 10;          // Grad Neigung für den vollen Ausschlag (Wert 1)

@@ -132,11 +132,11 @@ button:not(.menu, .klein) .krickel path {
   transition: fill 0.25s;
 }
 
-/* Die Füllung pro Button (die Farben sind Beispiele aus deiner Palette) */
+/* Die Füllung pro Button (die Farben sind Beispiele aus deiner Palette) 
 button.vorschlagen { --fuellung: #ffffff; }
 button.joinen      { --fuellung: #fff; }
 button.orte     { --fuellung: #Fff; }
-
+*/
 
 
 

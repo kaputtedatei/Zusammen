@@ -1,5 +1,7 @@
-// was.js – Screen "Was?": Aktivitäten als Magnete in die Lücke ziehen
+// Screen "Was?": Aktivitäten als Magnete in die Lücke ziehen
  
+
+
 const feld = document.querySelector("#was .inhalt");
 const zufallsWert = (min, max) => min + Math.random() * (max - min);
 const mischen = arr => {

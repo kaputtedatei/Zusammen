@@ -1,5 +1,6 @@
-// vorschlaege.js – Screen "Vorschläge": die Kartentreppe einer Rubrik
-// Braucht in index.html VOR dieser Datei: krickel.js, wann.js (wegen zettelIn), vorschlaege-daten.js
+// enthält die Ansicht der Vorschläge im Bereich "joinen"
+// braucht in index.html VOR dieser Datei: krickel.js, wann.js (wegen zettelIn), vorschlaege-daten.js
+
 
 (() => {
   const screen = document.querySelector("#vorschlaege");

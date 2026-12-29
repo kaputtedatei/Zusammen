@@ -1,4 +1,6 @@
-// app.js – wechselt zwischen den Screens (ersetzt navigation.js)
+// wechselt zwischen den Screens
+
+
 
 // Alle <section class="screen"> aus der HTML-Datei einsammeln
 const screens = document.querySelectorAll(".screen");

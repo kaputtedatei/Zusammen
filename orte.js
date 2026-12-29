@@ -1,5 +1,6 @@
-// orte.js – Screen "Orte der Begegnung": Liste mit Verlaufszeilen und ein Infofeld mit Ziehgriff
-// Braucht in index.html VOR dieser Datei: krickel.js und orte-daten.js
+// enthält Infos zu Orten der Begegnung in Aachen
+// braucht in index.html VOR dieser Datei: krickel.js und orte-daten.js
+
 
 (() => {
   const screen = document.querySelector("#orte");
@@ -21,8 +22,8 @@
 
   // So hoch ist das Infofeld, als Anteil der Feldhöhe
   const STANDARD = 0.5;      // beim Öffnen
-  const MAXIMUM = 0.85;      // höher lässt es sich nicht ziehen
-  const SCHLIESSEN = 0.12;   // zieht man es kleiner, schließt es sich
+  const MAXIMUM = 1;      // höher lässt es sich nicht ziehen
+  const SCHLIESSEN = 0.25;   // zieht man es kleiner, schließt es sich
 
   let gewaehlt = null;       // Nummer des geöffneten Orts (oder null)
   let zeilen = [];
@@ -82,7 +83,24 @@
     // Das Infofeld bekommt den Verlauf der Zeile, nur von oben nach unten
     imInfo(".ort-titel").textContent = ort.name;
     imInfo(".ort-untertitel").textContent = ort.lage;
-    imInfo(".ort-beschreibung").textContent = ort.beschreibung;
+    const beschreibung = imInfo(".ort-beschreibung");
+    beschreibung.replaceChildren();
+    if (Array.isArray(ort.beschreibung)) {
+      ort.beschreibung.forEach(teil => {
+        if (typeof teil === "string") {
+          beschreibung.append(document.createTextNode(teil));
+        } else {
+          const link = document.createElement("a");
+          link.href = teil.url;
+          link.textContent = teil.text;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          beschreibung.appendChild(link);
+        }
+      });
+    } else {
+      beschreibung.textContent = ort.beschreibung;
+    }
     imInfo(".ort-oeffnung").textContent = ort.oeffnung;
     inhalt.scrollTop = 0;
 
