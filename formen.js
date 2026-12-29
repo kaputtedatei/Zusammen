@@ -16,8 +16,8 @@ const intro = {
 
 
 
-const DAUER_INTRO = 1000;  // ms, die der Intro-Screen sichtbar bleibt
-const DAUER_ANIM  = 1000;  // ms, die das Gleiten dauert
+const DAUER_INTRO = 1700;  // ms, die der Intro-Screen sichtbar bleibt
+const DAUER_ANIM  = 1200;  // ms, die das Gleiten dauert
 
 
 
@@ -43,16 +43,21 @@ const GROESSE = 300;   // durchschnittliche Breite einer Form in Pixeln. Größe
 const mittelIntro = formen.reduce((summe, name) => summe + intro[name].size / 100 * W, 0) / formen.length;
 const faktor = GROESSE * rand(0.85, 1.15) / mittelIntro;   // dieser eine Faktor gilt für alle Formen
 
-const geladen = formen.map((name, i) => new Promise(resolve => {
-  const img = new Image();
-  img.src = `bilder/${name}.svg`;
-  img.alt = "";
-  img.className = "form";
-  img.setAttribute("aria-hidden", "true");
-  img.onerror = () => { console.error("Nicht geladen:", img.src); resolve(null); };
+const geladen = formen.map(async (name, i) => {
+  const url = `bilder/${name}.svg`;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const text = await response.text();
+    const parsed = new DOMParser().parseFromString(text, "image/svg+xml");
+    if (parsed.querySelector("parsererror")) throw new Error("Ungültiges SVG");
 
-  img.onload = () => {
-    const ratio = img.naturalWidth ? img.naturalHeight / img.naturalWidth : 1;
+    const img = document.importNode(parsed.documentElement, true);
+    const paths = [...img.querySelectorAll("path")];
+    img.classList.add("form");
+    img.setAttribute("aria-hidden", "true");
+
+    const ratio = img.viewBox.baseVal.height / img.viewBox.baseVal.width;
 
     // Zielposition (deine bisherige Logik)
     const w = intro[name].size / 100 * W * faktor;   // jede Form hat ihre eigene Größe, aber alle denselben Faktor
@@ -85,31 +90,49 @@ const geladen = formen.map((name, i) => new Promise(resolve => {
       z-index: ${s.z};
     `;
     document.body.appendChild(img);
-    resolve({ img, ziel });
-  };
-}));
+    paths.forEach(path => {
+      const length = path.getTotalLength();
+      path.style.strokeDasharray = `${length}`;
+      path.style.strokeDashoffset = `${length}`;
+      path.getBoundingClientRect();
+    });
+    return { img, ziel, paths };
+  } catch (error) {
+    console.error("Nicht geladen:", url, error);
+    return null;
+  }
+});
 
 Promise.all(geladen).then(items => {
   items = items.filter(Boolean);
 
-  setTimeout(() => {
-    document.body.classList.remove("intro");
-    document.getElementById("intro")?.classList.add("weg");
-
-    const ease = `${DAUER_ANIM}ms cubic-bezier(.65, 0, .35, 1)`;
-    items.forEach(({ img, ziel }) => {
-      img.style.transition =
-        `left ${ease}, top ${ease}, width ${ease}, height ${ease}, transform ${ease}`;
-      img.style.left = ziel.x + "px";
-      img.style.top = ziel.y + "px";
-      img.style.width = ziel.w + "px";
-      img.style.height = ziel.h + "px";
-      img.style.transform = `rotate(${ziel.rot}deg)`;
-
-      // Nach der Animation wieder hinter den Inhalt
-      img.addEventListener("transitionend", e => {
-        if (e.propertyName === "left") img.style.zIndex = -1;
+  requestAnimationFrame(() => {
+    items.forEach(({ paths }) => {
+      paths.forEach(path => {
+        path.style.transition = `stroke-dashoffset ${DAUER_INTRO}ms linear`;
+        path.style.strokeDashoffset = "0";
       });
     });
-  }, DAUER_INTRO);
+
+    setTimeout(() => {
+      document.body.classList.remove("intro");
+      document.getElementById("intro")?.classList.add("weg");
+
+      const ease = `${DAUER_ANIM}ms cubic-bezier(.65, 0, .35, 1)`;
+      items.forEach(({ img, ziel }) => {
+        img.style.transition =
+          `left ${ease}, top ${ease}, width ${ease}, height ${ease}, transform ${ease}`;
+        img.style.left = ziel.x + "px";
+        img.style.top = ziel.y + "px";
+        img.style.width = ziel.w + "px";
+        img.style.height = ziel.h + "px";
+        img.style.transform = `rotate(${ziel.rot}deg)`;
+
+        // Nach der Animation wieder hinter den Inhalt
+        img.addEventListener("transitionend", e => {
+          if (e.propertyName === "left") img.style.zIndex = -1;
+        });
+      });
+    }, DAUER_INTRO);
+  });
 });

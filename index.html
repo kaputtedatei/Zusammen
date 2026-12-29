@@ -183,16 +183,15 @@
         <span class="slot" id="slot-wann"></span>
       </div>
  
-      <!-- Die Zeit-Auswahl. Texte ändern, Zeilen kopieren oder löschen, wie du willst -->
-      <div class="walze">
-        <div class="walze-band">
-          <div class="zeit">heute</div>
-          <div class="zeit">morgen</div>
-          <div class="zeit">am Wochenende</div>
-          <div class="zeit">diese Woche</div>
-          <div class="zeit">nächste Woche</div>
-          <div class="zeit">ist egal</div>
-          <div class="zeit">weiß noch nicht</div>
+      <!-- Die Zeit-Auswahl. Optionen ergänzen oder entfernen sich in wann.js automatisch. -->
+      <div class="uhr-container">
+        <div class="uhr" role="group" aria-label="Zeit auswählen">
+          <svg class="uhr-svg" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+          <span class="zeit" role="button" tabindex="0" aria-pressed="false">spezielles Datum</span>
+          <span class="zeit" role="button" tabindex="0" aria-pressed="false">diese Woche</span>
+          <span class="zeit" role="button" tabindex="0" aria-pressed="false">nächste Woche</span>
+          <span class="zeit" role="button" tabindex="0" aria-pressed="false">ist egal</span>
+          <span class="zeit" role="button" tabindex="0" aria-pressed="false">weiß noch nicht</span>
         </div>
       </div>
  

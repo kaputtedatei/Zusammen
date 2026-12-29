@@ -76,7 +76,7 @@
 .magnet {
   position: absolute;
   padding: 0.35em 0.7em 0.45em;
-  font-size: 4.8vw;
+  font-size: 5.5vw;
   line-height: 1;
   white-space: nowrap;
   color: #2B2B2B;
@@ -113,7 +113,7 @@
 /* In der Lücke: gerade und etwas größer */
 .magnet.drin {
   --rot: 0deg;
-  transform: scale(1.1);
+  transform: scale(1);
 }
 
 /* Haken-Button: erscheint, sobald ein Zettel in der Lücke liegt */
