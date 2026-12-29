@@ -9,7 +9,7 @@
 // Am Handy muss die Seite über HTTPS oder localhost laufen, sonst liefert der Browser keine Sensorwerte.
 
 (() => {
-  const BEREICH = 25;          // Grad Neigung für den vollen Ausschlag (Wert 1)
+  const BEREICH = 10;          // Grad Neigung für den vollen Ausschlag (Wert 1)
   const TOTZONE = 4;           // Grad rund um die Ruhelage, in denen sich nichts tut
   const GLAETTUNG = 0.25;      // 1 = ungefiltert, kleiner = ruhiger, aber träger
   const ANZEIGE = true;        // true: kleine Zahlen oben links zum Testen. Zum Schluss auf false setzen.

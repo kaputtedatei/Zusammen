@@ -158,7 +158,7 @@ section#orte.screen {
 .ort-untertitel {
   margin-top: 1vw;
   font-size: 4.8vw;
-  opacity: 0.7;
+  color: #777;
 }
 
 .ort-chips {
@@ -193,7 +193,7 @@ section#orte.screen {
 .ort-label {
   display: block;
   font-size: 4.8vw;
-  opacity: 0.7;
+  color: #777;
   margin: 4vw 0 0;
 }
 
