@@ -123,7 +123,7 @@
   transform: translate(-50%, -50%);
   font-family: inherit;
   font-size: 5.5vw;
-  line-height: 1.1;
+  line-height: 1.2;
   color: #2b2b2b;
   background: transparent;
   white-space: normal;
@@ -132,6 +132,30 @@
 
 .zeit.gewaehlt {
   color: #fff;
+}
+
+.datum-zettel {
+  white-space: nowrap;
+}
+
+.datum-eingabe {
+  position: relative;
+  display: inline-block;
+  width: max-content;
+  min-height: 1em;
+  color: #888;
+  text-align: center;
+  white-space: nowrap;
+  cursor: text;
+  outline: none;
+}
+
+.datum-eingabe.eingetragen {
+  color: #2b2b2b;
+}
+
+.datum-eingabe .krickel path {
+  stroke: currentColor;
 }
 
 .zeit:focus-visible {
@@ -145,6 +169,12 @@
   visibility: visible;
   opacity: 1;
   transform: none;
+}
+
+#wann:has(.zeit.gewaehlt[data-datum]):not(:has(.datum-eingabe.gueltig)) .haken {
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.5) rotate(-15deg);
 }
 
 

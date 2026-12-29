@@ -11,7 +11,9 @@
   const satzOben = screen.querySelector(".satz-oben");
   const zeiten = [...screen.querySelectorAll(".zeit")];
   let gewaehlteZeit = null;   // das Wort, das gerade gewählt ist (oder null)
- 
+  let datumWert = "";
+  const DATUM_PLATZHALTER = "hier Datum eingeben";
+
  
   // 1. ZETTEL IM SATZ
   // Legt in einem Slot einen frischen Zettel an (oder leert den Slot, wenn kein Text da ist).
@@ -26,6 +28,114 @@
     slot.appendChild(z);
     krickel(z, "zettel");
     window.zettelIn = zettelIn;   // macht die Funktion auch für los.js nutzbar
+  }
+
+  function datumZettelIn() {
+    slotWann.replaceChildren();
+    const zettel = document.createElement("div");
+    zettel.className = "zettel-oben zeit-oben datum-zettel";
+
+    const editor = document.createElement("span");
+    editor.className = "datum-eingabe";
+    editor.setAttribute("contenteditable", "true");
+    editor.setAttribute("inputmode", "numeric");
+    editor.setAttribute("role", "textbox");
+    editor.setAttribute("aria-label", "Datum im Format TT.MM.JJJJ");
+    editor.setAttribute("aria-placeholder", DATUM_PLATZHALTER);
+    editor.setAttribute("aria-multiline", "false");
+    editor.setAttribute("tabindex", "0");
+    editor.setAttribute("spellcheck", "false");
+    const anfangsText = datumWert || DATUM_PLATZHALTER;
+    editor.textContent = anfangsText;
+    editor.classList.toggle("eingetragen", Boolean(datumWert));
+    editor.classList.toggle("gueltig", istGueltigesDatum(datumWert));
+    editor.classList.toggle("platzhalter", !datumWert);
+    zettel.appendChild(editor);
+    slotWann.appendChild(zettel);
+    krickel(zettel, "zettel");
+    const zeichneUnterstreichung = krickel(editor, "klein", { linie: true, gap: 0 });
+
+    const unterstreichung = editor.querySelector(".krickel");
+    const setzeText = (text, ziffernVorCaret = null) => {
+      const textNode = document.createTextNode(text);
+      editor.replaceChildren(textNode, unterstreichung);
+      if (ziffernVorCaret !== null && document.activeElement === editor) {
+        const caret = textOffsetFuerZiffern(text, ziffernVorCaret);
+        const range = document.createRange();
+        range.setStart(textNode, caret);
+        range.collapse(true);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      zeichneUnterstreichung();
+    };
+    setzeText(anfangsText);
+    requestAnimationFrame(zeichneUnterstreichung);
+
+    editor.addEventListener("focus", () => {
+      if (!datumWert) {
+        editor.classList.remove("platzhalter");
+        setzeText("", 0);
+      }
+    });
+
+    editor.addEventListener("input", () => {
+      const ziffernVorCaret = ziffernVorCaretErmitteln(editor);
+      const ziffern = editor.textContent.replace(/\D/g, "").slice(0, 8);
+      datumWert = formatiereDatum(ziffern);
+      editor.classList.toggle("eingetragen", Boolean(ziffern.length));
+      editor.classList.toggle("gueltig", istGueltigesDatum(datumWert));
+      editor.classList.remove("platzhalter");
+      setzeText(datumWert, ziffernVorCaret);
+    });
+
+    editor.addEventListener("keydown", e => {
+      if (e.key === "Enter") e.preventDefault();
+    });
+
+    editor.addEventListener("blur", () => {
+      if (!datumWert) {
+        editor.classList.add("platzhalter");
+        setzeText(DATUM_PLATZHALTER);
+      }
+    });
+
+    zettel.addEventListener("click", () => editor.focus());
+  }
+
+  function formatiereDatum(ziffern) {
+    if (ziffern.length <= 2) return ziffern;
+    if (ziffern.length <= 4) return `${ziffern.slice(0, 2)}.${ziffern.slice(2)}`;
+    return `${ziffern.slice(0, 2)}.${ziffern.slice(2, 4)}.${ziffern.slice(4)}`;
+  }
+
+  function istGueltigesDatum(datum) {
+    const teile = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(datum);
+    if (!teile) return false;
+    const tag = Number(teile[1]), monat = Number(teile[2]), jahr = Number(teile[3]);
+    if (jahr < 1 || monat < 1 || monat > 12) return false;
+    const schaltjahr = jahr % 4 === 0 && (jahr % 100 !== 0 || jahr % 400 === 0);
+    const tageImMonat = [31, schaltjahr ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    return tag >= 1 && tag <= tageImMonat[monat - 1];
+  }
+
+  function ziffernVorCaretErmitteln(editor) {
+    const selection = window.getSelection();
+    if (!selection.rangeCount || !editor.contains(selection.anchorNode)) return null;
+    const range = document.createRange();
+    range.selectNodeContents(editor);
+    range.setEnd(selection.anchorNode, selection.anchorOffset);
+    return range.toString().replace(/\D/g, "").length;
+  }
+
+  function textOffsetFuerZiffern(text, anzahl) {
+    if (!anzahl) return 0;
+    let gefunden = 0;
+    for (let i = 0; i < text.length; i++) {
+      if (/\d/.test(text[i]) && ++gefunden === anzahl) return i + 1;
+    }
+    return text.length;
   }
  
   // Sobald dieser Screen gezeigt wird, holen wir die Aktivität aus dem Screen "Was?".
@@ -92,6 +202,7 @@
       zeit.style.setProperty("--x", `${50 + Math.cos(labelWinkel) * labelAbstand}%`);
       zeit.style.setProperty("--y", `${50 + Math.sin(labelWinkel) * labelAbstand}%`);
       zeit.setAttribute("aria-pressed", "false");
+      if (zeit.dataset.datum) krickel(zeit, "klein", { linie: true, gap: 0 });
     });
 
     const randPunkte = Array.from({ length: 180 }, (_, i) => punkt(i * tau / 180));
@@ -141,7 +252,8 @@
     });
     if (geaendert) {
       if (navigator.vibrate) navigator.vibrate(12);
-      zettelIn(slotWann, zeit.textContent.trim(), "", "zeit-oben");
+      if (zeit.dataset.datum) datumZettelIn();
+      else zettelIn(slotWann, zeit.textContent.trim(), "", "zeit-oben");
     }
   }
 

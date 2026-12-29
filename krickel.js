@@ -89,6 +89,7 @@ function krickel(el, stil, optionen = {}) {
 
   zeichne();
   new ResizeObserver(zeichne).observe(el);   // neu zeichnen, wenn sich die Größe ändert
+  return zeichne;
 }
 
 
