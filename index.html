@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="joinen.css">
   <link rel="stylesheet" href="vorschlaege.css">
   <link rel="stylesheet" href="orte.css">
+  <link rel="stylesheet" href="staedte.css">
 
 
   <script src="app.js" defer></script>
@@ -85,8 +86,8 @@
     </div>
  
     <div class="column" id="col3">
-      <button class="menu">Chat</button>
-      <button class="menu">AC</button>
+      <button class="menu" data-ziel="chat">Chat</button>
+      <button class="menu" data-ziel="staedte">Stadt</button>
     </div>
   </section>
 
@@ -433,7 +434,7 @@
 
 
 
-<!-- 9: Orte -->
+  <!-- 9: Orte -->
   <section class="screen" id="orte">
     <div class="column" id="col1">
     </div>
@@ -464,6 +465,64 @@
       </button>
     </div>
   </section>
+
+
+
+
+
+
+
+
+ <!-- 10: Städte -->
+  <section class="screen" id="staedte">
+      <div class="column" id="col1">
+      </div>
+      <div class="inhalt"></div>
+
+      <!-- Die Bildebene: Formen und Städte liegen frei auf dem Screen.
+      Pro Element stellst du Platz und Größe im style-Attribut ein:
+      --x, --y = linke obere Ecke (in Prozent des Screens), --b = Breite, --dreh = Drehung in Grad -->
+
+      <div class="staedte-bild">
+      <img class="staedte-form" src="bilder/multieck_krickel.svg" alt="" style="--x: 48%;  --y: -6%; --b: 62vw; --dreh: 0;">
+      <img class="staedte-form" src="bilder/pfad_krickel.svg"     alt="" style="--x: -16%; --y: 14%; --b: 42vw; --dreh: 0;">
+      <img class="staedte-form" src="bilder/kreis_krickel.svg"    alt="" style="--x: 70%;  --y: 36%; --b: 60vw; --dreh: 0;">
+      <img class="staedte-form" src="bilder/viereck_krickel.svg"  alt="" style="--x: -32%; --y: 70%; --b: 80vw; --dreh: 0;">
+      <img class="staedte-form" src="bilder/dreieck_krickel.svg"  alt="" style="--x: 14%;  --y: 87%; --b: 60vw; --dreh: 0;">
+
+      <label class="stadt" style="--x: 6%;  --y: 5%;  --b: 67vw; --dreh: -8;">
+        <input type="radio" name="stadt" value="leipzig">
+        <img src="bilder/staedte/leipzig.svg" alt="Leipzig">
+      </label>
+
+      <label class="stadt" style="--x: 25%; --y: 20%; --b: 69vw; --dreh: -35;">
+        <input type="radio" name="stadt" value="berlin">
+        <img src="bilder/staedte/berlin.svg" alt="Berlin">
+      </label>
+
+      <label class="stadt" style="--x: 6%;  --y: 45%; --b: 83vw; --dreh: 3;">
+        <input type="radio" name="stadt" value="aachen" checked>
+        <img src="bilder/staedte/aachen.svg" alt="Aachen">
+      </label>
+
+      <label class="stadt" style="--x: 38%; --y: 60%; --b: 54vw; --dreh: -8;">
+        <input type="radio" name="stadt" value="koeln">
+        <img src="bilder/staedte/koeln.svg" alt="Köln">
+      </label>
+
+      <label class="stadt" style="--x: 6%;  --y: 75%; --b: 88vw; --dreh: 6;">
+        <input type="radio" name="stadt" value="hamburg">
+        <img src="bilder/staedte/hamburg.svg" alt="Hamburg">
+      </label>
+    </div>
+
+
+    <div class="leiste">
+      <button class="menu" data-ziel="start">Start</button>
+    </div>
+  </section>
+
+
 
 
 

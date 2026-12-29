@@ -5,7 +5,6 @@ body[data-screen="fertig"] {
 
 body[data-screen="fertig"] .form-los {
   opacity: 1;
-  animation: erscheinen 1s;
   mix-blend-mode: difference; 
 }
 

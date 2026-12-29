@@ -67,6 +67,11 @@ const ORTE = [
     beschreibung: "XXX",
     oeffnung: "XXX"
   },
+  {
+    name: "Café Zuhause", lage: "//Info", rubriken: ["chillen", "kunst"],
+    beschreibung: "XXX",
+    oeffnung: "XXX"
+  },
   
   
   
